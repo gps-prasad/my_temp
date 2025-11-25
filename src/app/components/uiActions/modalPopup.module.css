@@ -1,0 +1,44 @@
+.dialogTitle {
+  display: flex;
+  justify-content: space-between;
+}
+
+.closeButton {
+  position: relative;
+  left: 9.2px;
+}
+
+.iframeContainer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dialogContent {
+  min-height: 100px;
+}
+
+.dialogActions {
+  display: flex;
+  gap: 8px;
+}
+
+.confirmationDialog {
+  max-width: 300px;
+}
+
+.regularDialog {
+  max-width: 700px;
+}
+
+.dialogPaper {
+  height: auto;
+}
+
+.iframeDialogPaper {
+  height: 80vh;
+}
+
+.iframeDialogContent {
+  height: 500px;
+}

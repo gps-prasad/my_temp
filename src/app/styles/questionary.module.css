@@ -1,0 +1,125 @@
+.formContainer  {
+    padding: 0px 12px 12px 15px;
+    margin: 20px 0px 0px 0px;
+    min-width:calc(100% - 25px);
+  }
+  .form-title {
+    margin-bottom: 15px;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  .MuiInputBase-root {
+    border-radius: 5px;
+    margin-top: 3px;
+    color: black;
+  }
+  .MuiInputBase-input {
+    font-size: 14px;;
+    padding: 5px ;
+    height: 22px;
+    border-radius: inherit;
+    color: black;
+    box-shadow: none;
+  }
+  .MuiInputBase-multiline {
+    padding: 2px;
+  }
+  .MuiFormControlLabel-root {
+    margin: 0px;
+  }
+  .MuiCheckbox-root {
+    padding: 2px;
+  }
+  .input-field {
+    margin: 0px 0px,
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .questionary-section-title {
+    font-size: 13px;
+    font-weight: 400;
+  }
+/* 
+  .quesFormContainer  {
+    padding: 0px 12px 12px 15px;
+    margin: 20px 0px 0px 0px;
+    min-width:calc(100% - 25px);
+}
+.quesForm-title {
+    margin-bottom: 15px;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 20px;
+}
+.quesMuiInputBase-root {
+    border-radius: 5px;
+    margin-top: 3px;
+    color: black;
+}
+.quesMuiInputBase-input {
+    font-size: 14px;;
+    padding: 5px ;
+    height: 22px;
+    border-radius: inherit;
+    color: black;
+    box-shadow: none;
+}
+.quesMuiInputBase-multiline {
+    padding: 2px;
+}
+.quesMuiFormControlLabel-root {
+    margin: 0px;
+}
+.quesMuiCheckbox-root {
+    padding: 2px;
+}
+.quesInput-field {
+    margin: 0px 0px,
+}
+.quesForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.quesTiny-button {
+    font-size: 10px;
+    padding: 0px;
+}
+.quesQuestionary-section-title {
+    font-size: 13px;
+    font-weight: 400;
+}
+  
+.quesContainer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+  background: #f9fafb;
+}
+
+.quesTabsWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.quesStickyBreadcrumbs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f3f4f6;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+@media (max-width: 900px) {
+    .quesContainer {
+      padding: 0 4px;
+    }
+} */

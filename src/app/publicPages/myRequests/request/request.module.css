@@ -1,0 +1,151 @@
+.container {
+    overflow: auto;
+    width: 70%;
+    max-width: 84rem; /* max-w-5xl */
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .admissionRequestContainer {
+    border: 1px solid #e5e7eb; /* gray-200 */
+    border-radius: 0.5rem; /* rounded-lg */
+    background-color: white;
+    width: 65%;
+    max-width: 64rem; /* max-w-5xl */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+.header {
+    padding: 1rem;
+    padding-bottom: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.tableWrapper {
+overflow-x: auto; 
+}
+
+.newAdmissionRequestTabs {
+    padding-top: 0px;
+}
+
+.newAdmissionRequestTabs :global(.MuiTabs-list),.newAdmissionRequestTabs :global(.MuiTabs-root) {
+    min-height: 35px;
+}
+
+.newAdmissionRequestTabs :global(.MuiTab-root) {
+    min-height: 35px !important;
+    padding: 0px;
+}
+  
+.accordion {
+    background-color: transparent;
+    box-shadow: none;
+    margin: 0px;
+}
+
+.accordionSummary {
+    background-color: none;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 16px;
+    min-height: 48px;
+    font-weight: 600;
+}
+
+.accordionSummary :global(.MuiAccordionSummary-content) {
+    margin: 0px;
+}
+
+.accordionSummary :global(.MuiTypography-root) {
+    font-weight: bold;
+    padding-left: 6px;
+}
+
+.accordionSummary:hover {
+    background-color: #f6f5f4;
+}
+
+.accordionSummary :global(.MuiTypography-root) {
+    font-weight: bold;
+    padding-left: 6px;
+}
+
+.accordionSummary:global(.Mui-expanded) {
+    background-color: #f6f5f4;
+}
+
+.accordionCompleted {
+    background-color: #e6f1ea !important;
+}
+
+.attachmentsContainer {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+.sentMessageContainer {
+    background-color: #edeef8;
+    border-radius: 0.5rem;
+    border-bottom-right-radius: 0px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.recievedMessageContainer {
+    background-color: #f4f4f4;
+    border-radius: 0.5rem;
+    border-bottom-left-radius: 0px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.messageSender {
+    font-weight: bold;
+}
+
+.messageUpdatedOn {
+    font-weight: 300;
+}
+
+.messageStatus,.messageComments {
+    font-weight: 300;
+}
+
+.messageComments span,.messageStatus span {
+    font-weight: 400;
+}
+
+.attachmentHeading {
+    background-color: white;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    font-size: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.hiddenInput {
+    display: none;
+  }
+
+  .fullWidthStack {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    align-items: start;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }

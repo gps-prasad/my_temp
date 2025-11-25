@@ -1,0 +1,311 @@
+.examContainer {
+  width: 100%;
+}
+
+.examInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 20px 20px 12px 20px;
+  gap: 8px;
+}
+
+.examHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.examTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.examActions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.examDetailsRow {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.examDetail {
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(  --connect-color--gray-500);
+}
+
+.examDetailStrong {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .examInner {
+    padding: 12px 8px;
+  }
+  .examDetailsRow {
+    gap: 16px;
+  }
+  .examTitle {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+.multiContainer {
+  margin-left: auto;
+  margin-right: auto;
+  background: var(  --connect-color--background-white);
+  border-radius: 12px;
+  box-shadow:var(  --connect-shadow--bs);
+  overflow: hidden;
+}
+
+.multiHeader {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(  --connect-color--background-slate-300);
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+.multiBody {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.multiLeftPanel {
+  width: 100%;
+  max-width: 1200px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 2 1 0%;
+}
+
+.multiDivider {
+  display: none;
+}
+@media (min-width: 500px) {
+  .multiDivider {
+    display: block;
+    width: 0.5px;
+    background: var(  --connect-color--background-slate-300);
+    margin: 0 8px;
+  }
+}
+
+.multiOptionsPanel {
+  width: 100%;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 0%;
+}
+
+.multiOptionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0px;
+}
+
+.multiOptionRow :global(.MuiInputBase-input) {
+  padding: 1px 0px;
+}
+
+.multiFlex1 {
+  flex: 1;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .multiLeftPanel, .multiOptionsPanel {
+    padding: 12px 4px;
+  }
+}
+
+  
+  .quesFormContainer  {
+    padding: 0px 12px 12px 15px;
+    margin: 20px 0px 0px 0px;
+    min-width:calc(100% - 25px);
+}
+.quesForm-title {
+    margin-bottom: 15px;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 20px;
+}
+.quesMuiInputBase-root {
+    border-radius: 5px;
+    margin-top: 3px;
+    color: black;
+}
+.quesMuiInputBase-input {
+    font-size: 14px;;
+    padding: 5px ;
+    height: 22px;
+    border-radius: inherit;
+    color:var(  --connect-color--text-black);
+    box-shadow: none;
+}
+.quesMuiInputBase-multiline {
+    padding: 2px;
+}
+.quesMuiFormControlLabel-root {
+    margin: 0px;
+}
+.quesMuiCheckbox-root {
+    padding: 2px;
+}
+.quesInput-field {
+    margin: 0px 0px,
+}
+.quesForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.quesTiny-button {
+    font-size: 10px;
+    padding: 0px;
+}
+.quesQuestionary-section-title {
+    font-size: 13px;
+    font-weight: 400;
+}
+  
+.quesContainer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+  background: #fff;
+}
+
+.quesTabsWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.quesStickyBreadcrumbs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(  --connect-color--background-gray-100);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 900px) {
+    .quesContainer {
+      padding: 0 4px;
+    }
+}
+
+.detaContainer {
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  width: 100%;
+}
+
+.detaFormTitle {
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: left;
+  font-size: 2rem;
+}
+
+.detaForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+}
+
+.detaInputField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detaCol-span-1 {
+  grid-column: span 1;
+}
+
+.detaCol-span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .detaContainer {
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .detaForm {
+    grid-template-columns: 1fr;
+    gap: 18px 0;
+  }
+  .detaCol-span-2, .detaCol-span-1 {
+    grid-column: span 1;
+  }
+  .detaFormTitle {
+    font-size: 1.2rem;
+  }
+}
+
+
+.sectionContainer {
+  display: grid;
+  grid-template-columns: 25% 2fr;
+  height: 100%;
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sectionSidebar {
+  border-right: 2px solid var(  --connect-color--border-card);
+  overflow-y: auto;
+}
+
+.sectionMain {
+  flex: 1;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.sectionInnerMain {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .sectionContainer {
+    grid-template-columns: 1fr;
+  }
+  .sectionSidebar {
+    border-right: none;
+    border-bottom: 2px solid var(  --connect-color--border-card);
+  }
+}

@@ -1,0 +1,410 @@
+
+.formContainer {
+  max-width: 100%;
+  margin: 32px auto;
+  background: var(  --connect-color--background-white);
+  border-radius: 18px;
+  box-shadow: var(  --connect-shadow--card);
+  padding: 40px 32px 32px 32px;
+}
+
+.formTitle {
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: left;
+  font-size: 2.2rem;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+}
+
+.inputField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.col-span-1 {
+  grid-column: span 1;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .formContainer {
+    padding: 16px 4px;
+  }
+  .form {
+    grid-template-columns: 1fr;
+    gap: 18px 0;
+  }
+  .col-span-2, .col-span-1 {
+    grid-column: span 1;
+  }
+  .formTitle {
+    font-size: 1.3rem;
+  }
+}
+
+.headerCard {
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(  --connect-color--background-white);
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px 24px 12px 24px;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.headerDetails {
+  display: flex;
+  gap: 32px;
+  margin-top: 8px;
+}
+
+.headerDetails p {
+  font-size: 0.95rem;
+  color: var(  --connect-color--gray-500);
+}
+
+.headerDetails strong,
+.headerDetails a {
+  display: block;
+  font-weight: 600;
+}
+
+.headerDetails a {
+  color: var(  --connect-color--background-blue-600);
+  text-decoration: none;
+}
+
+.headerDetails a:hover {
+  text-decoration: underline;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 250px 2fr;
+  gap: 1px;
+  height: 100%;
+  flex: 1;
+  overflow: auto;
+}
+
+.formCard {
+  border-radius: 16px;
+  background: var(  --connect-color--background-white);
+  border: 1px solid var(  --connect-color--border-card);
+  padding: 32px 24px;
+  margin: 0;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+  .formCard {
+    padding: 16px 8px;
+  }
+  .headerContent {
+    padding: 12px 8px;
+  }
+  .headerDetails {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+/* plyLayout.module.css */
+
+.plyPageWrapper {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.plyBreadcrumbSticky {
+  position: sticky;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* equivalent to `shadow` */
+  top: 0;
+  z-index: 10;
+  background-color: white;
+}
+
+.plyContentScrollable {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+.scrollbarHide {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE and Edge */
+}
+
+.scrollbarHide::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Opera */
+}
+
+
+/* bookPanel.module.css */
+
+.bookPanelWrapper {
+  position: sticky;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  top: 0;
+  right: 0;
+}
+
+.bookPanelWrapperActive {
+  min-width: 20rem; /* Tailwind: min-w-80 = 320px */
+  width: 300px;
+}
+
+.bookInnerPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  overflow-y: scroll;
+  border-left: 1px solid #d1d5db;
+}
+
+.bookAttachmentsPanel {
+  background-color: #edeef8;
+  height: 100%;
+  padding: 1.25rem; /* p-5 */
+  flex: 1;
+  width: 0;
+  overflow-y: scroll;
+}
+
+.bookHidden {
+  display: none;
+}
+
+.bookTextTitle {
+  font-size: 1.25rem; /* text-xl */
+}
+
+.bookEmptyState {
+  margin-top: auto;
+  height: 100%;
+}
+
+.bookAttachmentStack {
+  width: 100%;
+}
+
+.bookIconPanel {
+  background-color: #cecfed;
+  border-color: #cecfed;
+  padding-top: 1.25rem; /* pt-5 */
+}
+
+.bookIconButton {
+  padding-left: 0.25rem; /* px-1 */
+  padding-right: 0.25rem;
+  box-sizing: border-box;
+  border-left-width: 3px;
+}
+
+.bookIconActive {
+  border-left-color: #16a34a; /* border-green-600 */
+}
+
+.bookIconInactive {
+  border-left-color: inherit;
+}
+
+.bookIconCircle {
+  background-color: #ffffff;
+  padding: 0.25rem; /* p-1 */
+  border-radius: 9999px; /* rounded-full */
+}
+
+.scrollbarHide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* plybookLayout.module.css */
+
+.plybookGridWrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+}
+
+.plybookScrollablePanel {
+  flex: 1;
+  height: 100%;
+  overflow: scroll;
+  padding: 0.5rem; /* p-2 */
+  background-color: #f5f5f5; /* fallback for theme.palette.grey[100] */
+}
+
+.plybookFormCard {
+  border: 1px solid #d1d5db; /* fallback for theme.palette.borderColor */
+  background-color: #ffffff;  /* fallback for theme.palette.background.paper */
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.plybookStatusRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.plybookStatusIcon {
+  border-radius: 9999px;
+  padding: 0.4rem;
+  background-color: var(--connect-color--primary-1);
+  color: white;
+}
+
+.scrollbarHide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+
+
+
+
+/* verticalStepper.module.css */
+
+
+
+
+.verticalicon {
+  padding: 0.3rem;
+  /* padding: 2.4px; */
+}
+
+.verticalContainer {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border-right: 1px solid #d1d5db; /* Example border color */
+  border-radius: 0;
+}
+
+.scrollbarHide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+.verticalHeader {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.25rem 0.75rem; /* pt-2 pb-1 px-3 */
+  border-bottom: 2px solid #d1d5db;
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #f9fafb;
+}
+
+.verticalStepperWrapper {
+  max-width: 400px;
+  padding-top: 16px;
+}
+
+.verticalStepButton {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0px 12px;
+  width: 100%;
+  height: 70px;
+}
+
+.verticalStepActive {
+  background-color: #ede9fe; /* Violet-100 */
+}
+
+/* Custom StepConnector padding adjustment for centering line */
+.verticalStepConnectorFix .MuiStepConnector-vertical {
+  margin-left: 0.9rem; /* adjust based on your icon size */
+}
+
+
+
+ /* padding-left: 12px;display: block;
+    border-color: var(--mui-palette-StepConnector-border);
+    border-left-style: solid;
+    border-left-width: 1px;
+    min-height: 24px; */
+
+
+
+
+

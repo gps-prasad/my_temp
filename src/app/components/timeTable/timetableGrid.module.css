@@ -1,0 +1,201 @@
+.container {
+    flex:1;
+    overflow: auto;
+    max-height: 100%;
+    width: 100%;
+    min-width: 800px;
+    padding: 0px 16px 24px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .topBar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  
+  .paperContainer {
+    min-width: 800px;
+    width: 100%;
+    border: none;
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  .headerRow {
+    overflow-y: auto;
+    height: 40px;
+    display: flex;
+    flex-direction: row;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .istCell {
+    padding: 2px 4px;
+    width: 60px;
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .headerText {
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hourlyTimeText {
+    font-size: 0.75rem;
+    align-self: end;
+    padding-right: 4px;
+  }
+
+  .breaksText {
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+  }
+  
+  .dayCell {
+    padding: 2px 4px;
+    min-width: 100px;
+    flex: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .tableBody {
+    position: relative;
+    overflow-y: hidden;
+    height: 100%;
+  }
+  
+  .rowContainer {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    background-color: white;
+  }
+  
+  .timeCell {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 60px;
+    min-width: 60px;
+    border-right: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    font-size: 0.65rem;
+    padding: 0;
+  }
+  
+  .gridCell {
+    flex: 2;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  
+  .breakCellWrapper {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    padding: 0;
+  }
+  
+  .breakCellBackground {
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(-45deg, #F27101, #F27101 10px, #fff 7px, #fff 11px);
+    background-repeat: repeat;
+    background-position: left top;
+    background-origin: border-box;
+    background-size: 15px 6px;
+  }
+  
+  .breakContentContainer {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    padding-left: 5px;
+  }
+  
+  .breakContent {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    border-left: 1px solid var(--border-color);
+  }
+  
+  .classDataBox {
+    position: relative;
+    width: calc(100% - 4px);
+    height: 100%;
+    background-color: #BAE6FD;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: grab;
+    opacity: 1;
+    transition: opacity 0.2s;
+    flex:1;
+    overflow: hidden;
+  }
+
+  .classDataText {
+    font-size: 0.75rem;
+  }
+  
+  .classDataBox:hover .deleteButton {
+    visibility: visible;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .deleteButton {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    visibility: hidden;
+  }
+
+  .closeIcon {
+    font-size: 15px;
+  }
+  
+  .deleteButton:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+  

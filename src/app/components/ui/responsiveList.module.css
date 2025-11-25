@@ -1,0 +1,55 @@
+.responsiveList {
+  flex: 1;
+}
+
+.measureContainer {
+  visibility: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.measureItem {
+  display: inline-block;
+  padding: 0 8px;
+}
+
+.visibleContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  justify-content: flex-end;
+}
+
+.childItem {
+  flex-shrink: 0;
+}
+
+.moreButton {
+  width: 100%;
+  justify-content: center;
+  padding: 8px;
+}
+
+.menu {
+  --transform-origin-vertical: top;
+  --transform-origin-horizontal: right;
+  --anchor-vertical: bottom;
+  --anchor-horizontal: right;
+}
+
+.menuList {
+  padding: 8px;
+  width: 100%;
+}
+
+.menuItem {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+}

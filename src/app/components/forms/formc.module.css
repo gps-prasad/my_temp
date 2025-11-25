@@ -1,0 +1,128 @@
+/* Reusable style block applied to both editor and output containers */
+.fieldBaseContainer {
+  border: 1px solid #c4c4c4; /* borderColor */
+  border-radius: 4px; /* borderRadius */
+  margin-top: 3px; /* marginTop */
+  box-shadow: inset 0 .1rem 0 1px #E7E8E8; /* boxShadow */
+  color: black; /* color */
+  background-color: white; /* backgroundColor */
+  overflow: hidden; /* overflow */
+  width: 100%; /* w-[100%] */
+  height: 92%; /* h-[100%] */
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  padding-bottom: 4px; /* pb-1 (approx. conversion) */
+  padding-right: 4px; /* pr-1 (approx. conversion) */
+}
+
+/* Specific styles for the Run button */
+.fieldRunButton {
+  align-self: flex-end; /* self-end */
+}
+
+/* Styles for the "Output :" label */
+.fieldOutputLabel {
+  margin-top: 10px; /* Add some space above output */
+  margin-bottom: 5px; /* Add some space below label */
+  display: block; /* Ensures Typography acts like a block for spacing */
+}
+
+/* Styles for the output content area */
+.fieldOutputContent {
+  height: 100px; /* h-[100px] */
+  padding: 5px; /* p-[5px] */
+  overflow: auto; /* overflow-auto */
+}
+
+/* Styles for each line of output */
+.fieldOutputLine {
+  display: block; /* block */
+}
+
+/* Specific styles for the Clear button */
+.fieldClearButton {
+  align-self: flex-end; /* self-end */
+}
+
+/* codefield */
+
+.inputLabel {
+  font-size: 0.75rem; /* Equivalent to 12px */
+  font-weight: 500;
+  line-height: 1.33;
+  color: black;
+  /* You might need to add or adjust these properties based on how you use this label
+     (e.g., if it's not part of a TextField with built-in label handling). */
+  position: static; /* Often used to remove default MUI label positioning */
+  transform: none; /* Reset any default MUI transforms for floating labels */
+}
+
+/* custom input */
+
+.selectRoot {
+  border-radius: 4px;
+  margin-top: 3px;
+  background-color: white;
+  color: black;
+  box-shadow: inset 0 .1rem 0 1px #E7E8E8;
+  /* You might need to add border styles here if they were part of the original design */
+  border: 0px solid #c4c4c4; /* Example border, adjust as needed */
+}
+
+.selectElement {
+  padding: 5px;
+  color: black;
+  background-color: transparent;
+    border: 0px solid #c4c4c4;
+}
+
+.selectIcon {
+  color: black;
+}
+
+/* customselect */
+
+/* Styles for the MuiInputBase-root (the main input container) */
+.textInputBase {
+  border-radius: 4px;
+  margin-top: 3px;
+      box-shadow: inset 0 .1rem 0 1px #e2e4e4;
+  /* box-shadow: inset 0.1rem 0 1px #E7E8E8;  */
+   /* box-shadow: 0 2px 6px 0  #E7E8E8;  */
+  color: black;
+  background-color: white;
+  /* You might want to add a border here if your design includes it */
+  border: 0px solid #c4c4c4; /* Example border, adjust as needed */
+}
+
+/* Styles for the MuiInputBase-input (the actual input element) */
+.textInput {
+  padding: 5px;
+  height: 24px;
+  border-radius: inherit; 
+  color: black;
+  background-color: transparent;
+}
+ /* Fix height for single-line input */
+/* Inherit border-radius from parent */
+/* Styles for the MuiInputBase-multiline (when multiline prop is true) */
+.textInputMultiline {
+  padding: 0px;
+  /* Additional styles for multiline input if needed */
+}
+
+.textInputBaseDisabled {
+  background-color: #e5e4e9;
+}
+
+/* Remove border for disabled state */
+.textInputBase.Mui-disabled .MuiOutlinedInput-notchedOutline {
+  border: 0px solid #e5e4e9;
+}
+
+/* Hover effect on outline */
+.textInputBase:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #6e71d1;
+}
+
+/* custom text field */

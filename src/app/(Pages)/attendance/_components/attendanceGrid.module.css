@@ -1,0 +1,67 @@
+.container {
+    display: grid;
+    grid-template-areas:
+      "header header header"
+      "left content right";
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-rows: 60px 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .header {
+    grid-area: header;
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  
+  .left {
+    grid-area: left;
+    background-color: #f4f4f4;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  
+  .right {
+    grid-area: right;
+    background-color: #f4f4f4;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  
+  .content {
+    grid-area: content;
+    background-color: #fff;
+    overflow: hidden;
+  }
+  
+  .scrollable {
+    height: 100%;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+
+  .absentGridCell {
+    /* background-color: #fed7d7; */
+    color: #c53030;
+  }
+
+
+  .presentGridCell {
+    /* background-color: white; */
+    color: #2f855a;
+  }
+
+  .gradientRed {
+    background: linear-gradient(to top, #f98282, #f63f3f);
+  }
+
+  .gradientGreen {
+    background: linear-gradient(to top, #82f982, #3ff63f);
+  }
+  

@@ -1,0 +1,231 @@
+
+                * * * Folder Structure Start * * *
+
+app/(Pages)/
+├── Home/
+│   ├── _components/
+│   │   ├── home.module.css
+│   │   └── homePage.tsx
+│   └── page.tsx
+│
+├── List/
+│   ├── [recordId]/
+│   │   ├── _components/
+│   │   │   └── record.tsx
+│   │   └── page.tsx
+│   │
+│   ├── addRecord/
+│   │   ├── _components/
+│   │   │   └── addRecord.tsx
+│   │   └── page.tsx
+│   │
+│   ├── _components/
+│   │   ├── list.tsx
+│   │   └── listPage.module.css
+│   └── page.tsx
+│
+├── Playbook/
+│   ├── _components/
+│   │   ├── combinedplaybook.module.css
+│   │   ├── forms.tsx
+│   │   ├── playbook.tsx
+│   │   └── verticleStepper.tsx
+│   └── page.tsx
+│
+├── formBuilder/
+│   ├── _components/
+│   │   ├── combined.module.css
+│   │   ├── draggableItem.tsx
+│   │   ├── draggableRow.tsx
+│   │   ├── droppableCanvas.tsx
+│   │   ├── droppableSection.tsx
+│   │   ├── fieldItem.tsx
+│   │   ├── formElements.tsx
+│   │   ├── forms.tsx
+│   │   └── index.tsx
+│   │
+│   ├── context.tsx
+│   ├── helpers.ts
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── types.ts
+│
+├── tableDesigner/
+│   ├── _components/
+│   │   ├── tableDesigner.module.css
+│   │   └── tableDesigner.tsx
+│   └── page.tsx
+│
+├── timeTable/
+│   ├── _components/
+│   │   ├── combinedtimetable.module.css
+│   │   ├── dayView.tsx
+│   │   ├── monthView.tsx
+│   │   ├── timeTable.tsx
+│   │   ├── timeTableDetails.tsx
+│   │   ├── timeTableSections.tsx
+│   │   ├── timeTableSettings.tsx
+│   │   ├── timeTableSettingsForm.tsx
+│   │   ├── timeTableSettingsSection.tsx
+│   │   ├── timeTableSettingsSectionForm.tsx
+│   │   ├── timeTableSettingsSectionSettings.tsx
+│   │   └── weekView.tsx
+│   └── page.tsx
+│
+├── questionary/
+│   ├── page.tsx
+│   ├── _components/
+│   │   ├── combinedquestionary.module.css
+│   │   ├── examDetails.tsx
+│   │   ├── multipleChoice.tsx
+│   │   ├── questionary.tsx
+│   │   ├── questionaryDetails.tsx
+│   │   ├── questionarySections.tsx
+│   │   ├── questionsFormComponent.tsx
+│   │   ├── sectionSettingsForm.tsx
+│   │   └── sections.tsx
+│   └── preview/
+│       ├── page.tsx
+│       └── _components/
+│
+└── layout.tsx
+
+app/iframe/
+├── _components/
+│   └── modalPopupFooter.tsx
+├── iframe.module.css
+├── multiSelect/
+│   └── page.tsx
+└── typeHead/
+    └── page.tsx
+
+app/auth/
+├── _components/
+│   ├── forgotPassword.tsx
+│   └── registration.tsx
+├── login/
+│   ├── _components/
+│   │   └── modalPopupFooter.tsx
+│   └── page.tsx
+└── register/
+    └── page.tsx
+
+app/components/
+├── attatchmentCard.tsx
+├── breadcrumbs.tsx
+├── charts/
+│   ├── barChart.tsx
+│   └── pieChart.tsx
+├── customModal.tsx
+├── customPopper.tsx
+├── customTable.tsx
+├── customTabsComponent.tsx
+├── customTreeViewComponent.tsx
+├── details/
+│   ├── announcement.tsx
+│   ├── classes.tsx
+│   ├── formsSuperComponent.tsx
+│   ├── students.tsx
+│   ├── subjects.tsx
+│   ├── tableDesigner.tsx
+│   ├── teachers.tsx
+│   ├── timeTable.tsx
+│   ├── timeTableDay.tsx
+│   ├── timeTableHoliday.tsx
+│   ├── timeTablePeriod.tsx
+│   └── uiAction.tsx
+├── dynamicForm.tsx
+├── dynamicTable.tsx
+├── fieldSelector.tsx
+├── forms/
+│   ├── codeField.tsx
+│   ├── customInputLabel.tsx
+│   ├── customSelect.tsx
+│   └── customTextField.tsx
+├── gridListFilters.tsx
+├── header.tsx
+├── horizontalStepper.tsx
+├── languages.tsx
+├── listTables/
+│   ├── announcements.tsx
+│   ├── classesTable.tsx
+│   ├── customRecordsTable.tsx
+│   ├── sectionsTable.tsx
+│   ├── studentsTable.tsx
+│   ├── subjectsTable.tsx
+│   ├── tablesSuperComponent.tsx
+│   ├── teachersTable.tsx
+│   └── timeTableTable.tsx
+├── mail.tsx
+├── richTextEditor/
+│   ├── editor.tsx
+│   ├── editorMenuControls.tsx
+│   ├── mentionSuggestionOptions.tsx
+│   ├── suggestionList.tsx
+│   └── useExtensions.tsx
+├── sidePanelToggleButton.tsx
+├── themesButton.tsx
+├── timeTable/
+│   ├── _constants.ts
+│   ├── draggableContainer.tsx
+│   ├── draggableTimeSlot.tsx
+│   ├── eventModal.tsx
+│   ├── gridCellDropZone.tsx
+│   ├── subjectInfo.tsx
+│   ├── subjectInfoCard.tsx
+│   ├── subjectsDetails.tsx
+│   ├── timeTableDesigner.tsx
+│   └── timetableGrid.tsx
+├── ui/
+│   ├── multiSelectTable.tsx
+│   ├── responsiveList.tsx
+│   ├── searchInput.tsx
+│   ├── typeHead.tsx
+│   └── watchList.tsx
+└── uiActions/
+    └── modalPopup.tsx
+
+
+                * * * Folder Structure End * * *
+
+
+                * * * Files with Inline Styles Start * * *
+
+app/components/uiActions/
+├── multiSelectTable.tsx (2 instances)
+
+app/components/ui/
+├── themesButton.tsx (1 instance)
+└── searchInput.tsx (2 instances)
+
+app/components/timeTable/
+├── timeTableDesigner.tsx (1 instance)
+├── timetableGrid.tsx (2 instances)
+├── subjectInfoCard.tsx (1 instance)
+├── subjectInfo.tsx (3 instances)
+└── gridCellDropZone.tsx (1 instance)
+
+app/components/sidePanelToggleButton.tsx (3 instances)
+
+app/components/languages.tsx (1 instance)
+
+app/components/header.tsx (2 instances)
+
+app/components/gridListFilters.tsx (3 instances)
+
+app/components/forms/
+└── codeField.tsx (2 instances)
+
+app/components/dynamicTable.tsx (3 instances)
+
+app/components/customTreeViewComponent.tsx (3 instances)
+
+app/components/customPopper.tsx (1 instance)
+
+app/components/customTable.tsx (2 instances)
+
+app/(Pages)/Home/_components/
+└── homePage.tsx (2 instances)
+
+                
+                * * * Files with Inline Styles End * * *

@@ -1,0 +1,817 @@
+/* DraggableTimeSlot.module.css */
+
+/* Styles for the button wrapping the Box */
+.draggable-button {
+  border: none; /* Remove default button border */
+  background: none; /* Remove default button background */
+  cursor: grab; /* Cursor should be on the button as it's the draggable element */
+  display: inline-flex; /* Ensure it wraps the content tightly */
+  align-items: center; /* Vertically align content */
+  justify-content: center; /* Horizontally align content */
+  /* Any other button-specific styles can go here */
+}
+
+/* Styles for the Box component representing the time slot */
+.draggable-time-slot {
+  --draggable-border-color: #90caf9; /* Corresponds to theme.palette.primary.light */
+  --draggable-text-color: #90caf9;   /* Corresponds to theme.palette.primary.light */
+  --draggable-hover-bg: rgba(25, 118, 210, 0.04); /* Corresponds to rgba(theme.palette.primary.main, 0.04) */
+  --draggable-hover-border-color: #1976d2; /* Corresponds to theme.palette.primary.dark */
+  --draggable-active-bg: rgba(25, 118, 210, 0.1); /* Corresponds to rgba(theme.palette.primary.main, 0.1) */
+
+  border: 1px solid var(--connect-color--primary-1);
+  border-radius: 4px;
+  background-color: transparent;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--connect-color--primary-1);
+  text-align: center;
+  /* cursor: grab; -- Moved to .draggable-button */
+  /* display: inline-flex; -- Moved to .draggable-button */
+  /* alignItems: center; -- Moved to .draggable-button */
+  transition: all 0.2s ease;
+}
+
+/* Hover state for the time slot box */
+.draggable-time-slot:hover {
+  background-color: var(--connect-color--primary-0);
+  border-color: var(--connect-color--primary-1);
+}
+
+/* Active state for the time slot box */
+.draggable-time-slot:active {
+  background-color: var(--connect-color--primary-0);
+  border-color: var(--connect-color--primary-1); /* Often same as hover border */
+}
+
+/* Example of how you might handle theme switching if using a class on a parent element */
+/* Assuming a 'dark-mode' class is applied to the body or a top-level container */
+body.dark-mode .draggable-time-slot {
+  /* Dark theme values (example, adjust based on your actual dark palette) */
+  --draggable-border-color: #42a5f5; /* Corresponds to theme.palette.primary.light in dark mode */
+  --draggable-text-color: #42a5f5;   /* Corresponds to theme.palette.primary.light in dark mode */
+  --draggable-hover-bg: rgba(66, 165, 245, 0.08); /* Dark mode hover bg */
+  --draggable-hover-border-color: #2196f3; /* Dark mode hover border */
+  --draggable-active-bg: rgba(66, 165, 245, 0.15); /* Dark mode active bg */
+}
+
+/* Dialog Title */
+.event-dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Dialog Content */
+.event-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* space-y-4 (Tailwind equivalent) */
+  padding-top: 0px; /* Default MUI DialogContent padding */
+  padding-bottom: 24px; /* Default MUI DialogContent padding */
+  padding-left: 24px; /* Default MUI DialogContent padding */
+  padding-right: 24px; /* Default MUI DialogContent padding */
+}
+
+.event-dialog-close-button {
+  position: relative;
+  left: 9px;
+}
+/* Repeat Interval Group (flex gap-2 w-[100%]) */
+.event-repeat-interval-group {
+  display: flex;
+  gap: 8px; /* Tailwind gap-2 */
+  width: 100%;
+}
+
+/* Repeat Interval Input (w-16 flex-1) */
+.event-repeat-interval-input {
+  width: 64px; /* Tailwind w-16 = 4rem = 64px */
+  flex: 1; /* flex-1 */
+}
+
+/* Repeat Interval Select (flex-1) */
+.event-repeat-interval-select {
+  flex: 1; /* flex-1 */
+}
+
+/* Day Checkbox Group (flex justify-between) */
+.event-day-checkbox-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Individual Day Checkbox (w-[40px] h-[40px] p-0) */
+.event-day-checkbox {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+/* Icon Button within Checkbox (common styles) */
+.event-day-icon {
+  padding: 0; /* p-0 */
+  width: 40px; /* w-[40px] */
+  height: 40px; /* h-[40px] */
+  border-radius: 8px; /* borderRadius: 2 (MUI default for 2 is 8px) */
+  display: flex; /* Ensure content is centered */
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem; /* Adjust as needed for text inside icon */
+}
+
+/* Unchecked Icon Button Background/Color (grey.400, white) */
+.event-day-icon-unchecked {
+  background-color: #bdbdbd; /* MUI grey.400 */
+  color: white;
+}
+
+/* Checked Icon Button Background/Color (primary.main, white) */
+.event-day-icon-checked {
+  background-color: #1976d2; /* MUI primary.main (default blue) */
+  color: white;
+}
+
+/* Summary Text (text-sm text-gray-600 flex items-end space-x-2) */
+.event-summary-text {
+  font-size: 0.875rem; /* Tailwind text-sm */
+  flex: 2;
+  color: #4b5563; /* Tailwind text-gray-600 */
+  display: flex;
+  align-items: flex-start;
+  gap: 8px; /* Tailwind space-x-2 */
+}
+
+/* Summary Span (block) */
+.event-summary-span {
+  display: block;
+  color: var(--connect-color--primary-1);
+}
+
+.event_input_fieldItem{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem
+}
+
+.event_input_field_label{
+    min-width: 65px;
+    align-self: center;
+}
+
+.event_input_fieldItem.time_input_field{
+  gap:0.5rem;
+}
+
+.event_input_field_label.time_input_field{
+    min-width: 0;
+}
+
+.event_input_field_label.body{
+  padding-top: 1rem;
+  align-self: start;
+}
+
+/* eventmodal.tsx */
+
+.gridCellDropZone {
+  height: 100%; /* height: "100%" */
+  width: 100%; /* width: "100%" */
+  /* Add any default styling for the drop zone here */
+  /* For example, a subtle border or background color */
+  /* border: 1px dashed #ccc; */
+  /* background-color: rgba(0, 0, 255, 0.05); */
+}
+
+/* Optional: Add a class for when an item is being dragged over it */
+.gridCellOver {
+  background-color: rgba(0, 255, 0, 0.1);
+  border: 1px dashed green;
+}
+
+/* gridcelldrop */
+
+
+/* SubjectInfo.module.css */
+
+/* Define CSS variables for common MUI theme colors for better consistency */
+/* These values are typical MUI defaults. In a real application, you might inject them from your theme provider. */
+
+
+.info-container {
+  min-width: 300px;
+  overflow-y: auto;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.info-header {
+  padding: 8px 16px; /* p-2 (Tailwind equivalent) */
+  background-color: var(--info-background-default);
+  border-bottom: 1px solid var(--info-border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.info-content-scrollable {
+  padding: 8px 16px; /* p-2 (Tailwind equivalent) */
+  overflow-y: scroll;
+  height: calc(100% - 56px); /* Adjust height to account for header */
+}
+
+/* FormControl for Select */
+.info-form-control {
+  margin-bottom: 16px; /* mb-2 (Tailwind equivalent) */
+}
+
+/* Subject section wrapper */
+.info-subject-section {
+  border-bottom: 2px solid var(--info-border-color);
+}
+
+/* Subject Card Box */
+.info-subject-card {
+  /* No specific border/box-shadow as per removal, only borderRadius and padding */
+  border-radius: 8px;
+  padding: 16px;
+  background-color: var(--info-background-paper);
+}
+
+/* Subject Title (h6) */
+.info-subject-title {
+  font-weight: bold;
+  color: #000000;
+  font-size: 1.1rem;
+  margin-bottom: 12px; /* mb: 1.5 (MUI spacing unit) */
+}
+
+/* Chip Group */
+.info-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px; /* gap: 1 (MUI spacing unit) */
+  margin-bottom: 20px; /* mb: 2.5 (MUI spacing unit) */
+}
+
+/* Common Chip styles (applied to MuiChip-root) */
+/* This block defines common styles for all chips within the info-chip-group */
+.info-chip-group .MuiChip-root {
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  height: 28px;
+  cursor: pointer;
+}
+
+/* Selected Chip styles */
+.info-chip-selected {
+  background-color: var(--info-primary-main);
+  color: #ffffff;
+  border: 2px solid var(--info-border-color); /* Kept border for consistency, though selected state often changes it */
+}
+
+.info-chip-selected:hover {
+  background-color: var(--info-primary-dark);
+}
+
+/* Unselected Chip styles */
+.info-chip-unselected {
+  background-color: var(--info-background-paper);
+  color: inherit; /* inherit from parent, typically black or dark grey */
+  border: 2px solid var(--info-border-color);
+}
+
+.info-chip-unselected:hover {
+  background-color: #f0f0f0; /* Light grey hover */
+}
+
+/* Availability Title (subtitle2) */
+.info-availability-title {
+  font-weight: bold;
+  font-size: 0.875rem;
+  color: #555;
+  text-align: left;
+  margin-bottom: 12px; /* mb: 1.5 (MUI spacing unit) */
+}
+
+/* Tabs Container */
+.info-tabs-container {
+  border-bottom: 1px solid var(--info-border-color); /* borderColor: "divider" */
+  margin-bottom: 16px; /* mb: 2 (MUI spacing unit) */
+}
+
+/* Tabs Indicator */
+.info-tabs-container .MuiTabs-indicator {
+  height: 3px;
+}
+
+/* Individual Tab styles */
+.info-tab {
+  min-width: 60px;
+  font-weight: bold;
+  font-size: 0.875rem;
+  text-transform: capitalize;
+  padding: 6px;
+}
+
+/* Add a border between tabs, if desired (originally had `borderRight: "0px solid #ccc"`) */
+.info-tab:not(:last-child) {
+  border-right: 0px solid #ccc; /* No visible border for now, adjust if needed */
+}
+
+/* Droppable Area */
+.info-droppable-area {
+  display: flex;
+  flex-direction: row;
+  gap: 8px; /* gap: "8px" */
+  min-height: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Draggable Item Wrapper (to maintain user-select and style from Draggable) */
+.info-draggable-item-wrapper {
+  userselect: none;
+  /* Add any additional styles that should apply to the wrapper */
+}
+
+/* Draggable Slot Box */
+.info-draggable-slot {
+  border: 1px solid var(--info-primary-light);
+  border-radius: 4px;
+  background-color: transparent;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--info-primary-light);
+  text-align: center;
+  cursor: grab;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.info-draggable-slot:hover {
+  background-color: rgba(25, 118, 210, 0.04); /* primary.main with 4% opacity */
+  border-color: var(--info-primary-dark);
+}
+
+.info-draggable-slot:active {
+  background-color: rgba(25, 118, 210, 0.1); /* primary.main with 10% opacity */
+  border-color: var(--info-primary-dark);
+}
+
+/* No Availability Text */
+.info-no-availability {
+  text-align: center;
+  color: var(--info-text-secondary);
+}
+
+/* Scrollbar Hide utilities (from original Tailwind-like classes) */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
+
+
+/* subjectinfotsx */
+
+/* SubjectInfoCard.module.css */
+
+.infocardBorder {
+  border-bottom-width: 2px;
+  margin-top: 24px;
+}
+
+.infocardBox {
+  border-radius: 8px;
+  background-color: white;
+  margin-bottom: 24px; /* mb={3} translates to 24px if theme.spacing(3) is 24px */
+}
+
+.infocardTypographySubject {
+  color: #000000;
+  font-size: 1.1rem;
+  margin-bottom: 12px; /* mb: 1.5, assuming 1.5 units is 12px */
+}
+
+.infocardChipContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px; /* gap: 1 */
+  margin-bottom: 20px; /* mb: 2.5, assuming 2.5 units is 20px */
+}
+
+.infocardChip {
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  height: 28px;
+  cursor: pointer;
+}
+
+.infocardAvailabilityTitle {
+  font-weight: bold;
+  font-size: 0.875rem;
+  color: #555;
+  text-align: left;
+  margin-bottom: 12px; /* mb: 1.5 */
+}
+
+.infocardTabsContainer {
+  border-bottom: 1px solid;
+  border-color: divider; /* This will be a theme color, you might need to hardcode if not using CSS variables */
+  margin-bottom: 16px; /* mb: 2 */
+}
+
+.infocardTabs .MuiTabs-indicator {
+  height: 3px;
+}
+
+.infocardTabs .MuiTab-root {
+  min-width: 60px;
+  font-weight: bold;
+  font-size: 0.875rem;
+  text-transform: capitalize;
+  padding: 6px;
+}
+
+.infocardTabs .MuiTab-root:not(:last-child) {
+  border-right: 0px solid #ccc;
+}
+
+.infocardTimeSlotContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  min-height: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.infocardNoAvailability {
+  text-align: center;
+}
+
+/* subject info  */
+
+.subMainContainer {
+  min-width: 300px; /* minWidth={300} */
+  overflow-y: auto; /* overflowY: "auto" */
+  position: relative; /* position: "relative" */
+  width: 100%; /* width:'100%' */
+  height: 100%; /* height:'100%' */
+}
+
+.subTitle {
+  position: sticky; /* position:'sticky' */
+  padding: 12px 24px; /* padding:'12px 24px' */
+  top: 0; /* top:'0' */
+  z-index: 10; /* zIndex:10 */
+  background-color: white; /* Ensure background to cover scrolling content */
+  /* Typography variant="h6" will apply its default font styles */
+}
+
+.subContentArea {
+  padding-left: 24px; /* px-6 */
+  padding-right: 24px; /* px-6 */
+  overflow-y: scroll; /* overflow-y-scroll */
+  height: 100%; /* h-[100%] */
+}
+
+.subFormControl {
+  margin-bottom: 16px; /* mb: 2 (16px) */
+}
+
+/* Custom scrollbar hide for Webkit browsers (Chrome, Safari) */
+.subScrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar hide for Firefox */
+.subScrollbarHide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* subjectdetails */
+
+/* TimeTableDesigner.module.css */
+
+/* Main container for the designer */
+.design-main-container {
+  background-color: white;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+}
+
+/* Content area containing grid and side panel */
+.design-content-area {
+  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+
+/* Timetable Grid Container */
+.design-grid-container {
+  flex: 3;
+  min-width: 600px; /* minWidth: 600 */
+  overflow: auto;
+}
+
+/* Subjects Details Side Panel */
+.design-subjects-panel {
+  width: 350px; /* width: '100%' within its flex context */
+  max-height: 100%;
+  overflow-y: auto;
+  /* border-left is handled inline due to theme dependency */
+  /* display is handled inline based on isRightSidePanelOpen state */
+}
+
+/* Snackbar styles */
+.design-snackbar {
+  z-index: 1300; /* zIndex: 1300 */
+}
+
+/* Alert styles within Snackbar */
+.design-alert {
+  width: 100%;
+}
+
+/* Drag Overlay Item */
+.design-drag-overlay-item {
+  /* These styles are for the draggable item when it's being dragged */
+  /* Using CSS variables for theme-dependent colors */
+  --design-primary-light: var(--connect-color--primary-0); /* Example primary light color */
+  --design-primary-dark: var(--connect-color--primary-1); /* Example primary dark color */
+
+  border: 1px solid var(--design-primary-light);
+  border-radius: 4px;
+  background-color: transparent;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--design-primary-light);
+  text-align: center;
+  cursor: grab;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Scrollbar Hide utilities (from original Tailwind-like classes) */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
+
+/* timetabledesigner */
+
+/* Generic styles for hiding scrollbars, reused from previous modules */
+.designTableScrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+.designTableScrollbarHide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Main container for the TimetableGrid component */
+.designTableMainContainer {
+  flex: 1;
+  overflow: auto;
+  max-height: 100%;
+  width: 100%;
+  min-width: 800px;
+  padding: 0px 12px 24px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header bar above the timetable (Timetable title and Add Event button) */
+.designTableHeaderBar {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+
+/* Add Event button specific styles */
+.designTableAddEventButton {
+  align-self: center;
+}
+
+/* Paper component acting as the main timetable wrapper */
+.designTablePaperContainer {
+  min-width: 800px;
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Added for the specific border: 0 on Paper, as it was in sx */
+.designTablePaperBorder {
+  border: 0;
+}
+
+/* Header row containing IST and Day labels */
+.designTableHeaderRow {
+  overflow-y: auto;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Border is applied inline because it uses theme.palette.borderColor */
+}
+
+/* Base styles for header cells (IST, Day labels) */
+.designTableHeaderCellText {
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Specific styles for the IST header cell */
+.designTableTimeHeaderCell {
+  padding: 2px 4px;
+  width: 60px;
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specific styles for Day header cells */
+.designTableDayHeaderCell {
+  padding: 2px 4px;
+  min-width: 100px;
+  flex: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main content area where period rows are rendered */
+.designTableGridContent {
+  position: relative;
+  overflow-y: hidden;
+  height: 100%;
+}
+
+/* Styles for each period row */
+.designTablePeriodRow {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  background-color: wheat;
+  /* Height is applied inline because it's dynamically calculated */
+}
+
+/* Styles for the time column cell in each period row */
+.designTableTimeCell {
+  min-width: 100px; /* from cellStyles, overridden by specific width */
+  width: 60px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: white;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 0.65rem;
+  /* Height and borders are applied inline because they are dynamically calculated and theme-dependent */
+}
+
+/* Typography for the start time in the time column cell */
+.designTableTimeCellText {
+  font-size: 0.75rem;
+  align-self: flex-end;
+  padding-right: 4px;
+}
+
+/* Styles for each day cell within a period row */
+.designTableDayCell {
+  min-width: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  flex: 2;
+  background-color: white;
+  flex-direction: column;
+  /* Height and borders are applied inline because they are dynamically calculated and theme-dependent */
+}
+
+/* Styles for the wrapper of break cells */
+.designTableBreakWrapper {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  padding: 0px;
+}
+
+/* Background pattern for break cells */
+.designTableBreakPattern {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff,
+    #fff 4px,
+    #b2f2bb 4px,
+    #b2f2bb 5px
+  );
+}
+
+/* Content area within the break cell pattern */
+.designTableBreakContent {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  padding-left: 5px;
+  /* BorderLeft is applied inline because it uses theme.palette.borderColor */
+}
+
+/* Text for break labels */
+.designTableBreakText {
+  font-size: 0.75rem;
+  font-weight: bold;
+  /* LineHeight is applied inline because it's dynamically calculated */
+}
+
+/* Styles for a scheduled class item within a grid cell */
+.designTableClassItem {
+  position: relative;
+  width: calc(100% - 4px);
+  height: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: grab;
+  opacity: 1;
+  transition: opacity 0.2s;
+  /* BackgroundColor is applied inline because it's a fixed value here */
+}
+
+.designTableClassItem:hover .designTableDeleteButton {
+  visibility: visible;
+}
+
+/* Styles for the delete button within a class item */
+.designTableDeleteButton {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 1;
+  visibility: hidden;
+}
+
+.designTableDeleteButton:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Styles for the class name text */
+.designTableClassText {
+  font-size: 0.75rem;
+}
+
+/* Styles for the teacher name text */
+.designTableTeacherText {
+  font-size: 0.75rem;
+}
+/* timtablegrid */

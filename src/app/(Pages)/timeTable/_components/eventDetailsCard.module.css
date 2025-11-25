@@ -1,0 +1,71 @@
+/* components/EventDetailsCard.module.css */
+.card {
+    width: 100%;
+    background: #fff;
+    border-radius: inherit;
+    position: relative;
+  }
+  
+.closeBtn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+  
+  .header {
+    font-weight: 700;               /* bold */
+    margin-bottom: 0.5rem;
+  }
+  
+  .title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .datetime {
+    display: flex;
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 0.875rem;            /* 14 px */
+    color: #4b5563;                 /* gray‑600 */
+    margin-bottom: 0.25rem;
+  }
+  .datetime svg {
+    margin-right: 0.25rem;
+  }
+  
+  .recurrence {
+    font-size: 0.8rem;
+    color: #6b7280;                 /* gray‑500 */
+    margin-bottom: 0.5rem;
+  }
+
+  .bodyContainer {
+    display: flex;
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 0.875rem;            /* 14 px */
+    color: #4b5563;                 /* gray‑600 */
+    margin-bottom: 0.25rem;
+    margin-top:0.75rem;
+  }
+
+  .body {
+    font-size: 14px;
+    color: #374151;                 /* gray‑700 */
+    max-height: 10rem;              /* 160 px */
+    overflow-y: auto;
+    margin-bottom: 1rem;
+  }
+  
+  .buttons {
+    display: flex;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+
+  .editBtn, .cancelBtn {
+    min-width: 50px !important;
+  }
+  
+  

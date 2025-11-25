@@ -1,0 +1,113 @@
+/* outer wrapper */
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+  
+    /* dynamic CSS vars */
+    --panel-width: 0;
+    --grey-50: #f9fafb;
+    --border-color: #e2e8f0;
+    --toggle-left: 0px;
+  }
+  
+  /* hide scrollbars */
+  .scrollbarHide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbarHide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* breadcrumbs */
+  .breadcrumbs {
+    position: sticky;
+    top: 0;
+    background-color: #f7fafc;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* tree-view layout */
+  .treeViewWrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  /* left nav */
+  .leftPanel {
+    border-right: 1px solid var(--border-color);
+    background-color: var(--grey-50);
+    overflow: auto;
+  }
+  
+  /* main content + sidebar */
+  .mainArea {
+    display: flex;
+    margin: 0;
+    overflow-y: auto;
+  }
+  
+  /* inner scroll region */
+  .mainContent {
+    display: flex;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .innerContent {
+    flex: 1;
+    width: 100%;
+  }
+  
+  /* fallback tabs */
+  .tabsContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  
+  /* toggle handle */
+  .toggleButton {
+    position: absolute;
+    left: var(--toggle-left);
+    top: 50%;
+    transform: translateX(-50%);
+  }
+  .indicatorBar {
+    position: absolute;
+    left: 0;
+  }
+
+
+
+.formsContainer {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  height: 100%;
+}
+
+.formsLeftPanel {
+  flex: 1;
+  border-right: 1px solid var(--border-color);
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.formsContent {
+  flex: 1;
+  width: 100%;
+}
+
+.formsRightSidebar {
+  overflow: auto;
+  max-height: 100%;
+}

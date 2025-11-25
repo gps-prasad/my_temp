@@ -1,0 +1,1058 @@
+/* Main container for the Attachment Card */
+.cardContainer {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 8px; /* Equivalent to MUI spacing of 1 (8px) */
+  position: relative;
+  box-shadow: 0 0.125rem 0.25rem 0 rgba(56, 56, 56, 0.25); /* Original boxShadow */
+  transition: box-shadow 0.3s ease; /* Add transition for smooth hover effect */
+}
+
+.cardContainer:hover {
+  box-shadow: 0 0.25rem 0.5rem rgba(56, 56, 56, 0.3); /* Hover boxShadow */
+  cursor: pointer;
+}
+
+/* Styles for the Checkbox */
+.cardCheckbox {
+  /* Add any specific styles for the checkbox if needed */
+}
+
+/* Styles for the Avatar (thumbnail) */
+.cardAvatar {
+  width: 40px;
+  height: 40px;
+  margin-right: 8px; /* Equivalent to MUI spacing of 1 (8px) */
+}
+
+/* Styles for the file information Box */
+.cardFileInfo {
+  flex-grow: 1; /* flexGrow: 1 */
+  overflow: hidden; /* overflow: "hidden" */
+}
+
+/* Styles for the file name Typography */
+.cardFileName {
+  /* noWrap is a MUI prop, so it stays in TSX */
+  /* Add any specific styles for the file name if needed */
+}
+
+/* Styles for the file size Typography */
+.cardFileSize {
+  /* color="text.secondary" is a MUI prop, so it stays in TSX */
+  /* Add any specific styles for the file size if needed */
+}
+
+/* Styles for the MoreVertIcon IconButton */
+.cardMenuButton {
+  /* Add any specific styles for the menu button if needed */
+}
+
+/* Styles for MenuItem in the context menu */
+.cardMenuItem {
+  /* sx={{ mr: 1 }} on icons means marginRight: 8px. This is often fine as inline.
+     If you want to move it, you'd define a class for icons within menu items. */
+}
+
+/* attatchmentcard.tsx */
+
+/* Main container for the breadcrumbs component */
+.crumbsContainer {
+  padding: 6px 12px 6px 12px; /* p-1.5 pl-3 (assuming 1 unit = 4px, so 1.5*4=6px, 3*4=12px) */
+  /* 'hideOnIframe' is likely a global utility class or handled externally, kept as is in TSX if needed. */
+}
+
+/* Styles for the last item in the breadcrumbs (Typography) */
+.crumbsLastItem {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  /* Add any specific styles for the last item, e.g., color, font-weight */
+}
+
+/* Styles for the Link items in the breadcrumbs */
+.crumbsLinkItem {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  /* underline="hover" and color="inherit" are MUI props, best kept in TSX */
+  /* Add any specific styles for the link items if needed */
+}
+
+/* Note on Icons: */
+/* The sx={{ mr: 1 }} on the icons means marginRight: 8px (MUI spacing unit).
+   It's generally fine to leave these small, specific spacing adjustments
+   as inline `sx` props, as they are directly tied to the MUI component's layout.
+   If you wanted to move them, you'd need a rule like:
+   .crumbsLinkItem svg, .crumbsLastItem svg {
+       margin-right: 8px;
+   }
+   but the current approach is common and readable.
+*/
+
+/* breadcrumbs */
+
+
+
+/* Styles for the root Modal component (the backdrop) */
+.modalRoot {
+  overflow-y: scroll; /* Equivalent to overflow-scroll */
+  height: 100%; /* Equivalent to h-[100%] */
+}
+
+/* Generic styles for hiding scrollbars (reusable) */
+.modalScrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+.modalScrollbarHide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Styles for the main content Box within the modal */
+.modalContentBox {
+  position: absolute; /* Styles previously in sx prop */
+  top: 50%; /* Styles previously in sx prop */
+  left: 50%; /* Styles previously in sx prop */
+  transform: translate(-50%, -50%); /* Styles previously in sx prop */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mui-palette-background-paper, #fff); /* Using CSS variable or fallback for background color */
+  box-shadow: 0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12); /* Equivalent to boxShadow: 24 from MUI */
+  border-radius: 8px; /* Equivalent to borderRadius: 2 (MUI default for borderRadius: 2 is 8px) */
+  overflow-y: auto;
+}
+
+/* Styles for the modal header */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px; /* Equivalent to p-3 (assuming 1 unit = 4px) */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fff; /* Equivalent to bg-white */
+}
+
+/* Styles for the modal title (h2) */
+.modalTitle {
+  font-size: 1.125rem; /* Equivalent to text-lg */
+  font-weight: 600; /* Equivalent to font-semibold */
+}
+
+/* Styles for the close icon */
+.modalCloseIcon {
+  color: #6b7280; /* Equivalent to text-gray-500 */
+  font-size: 1.25rem; /* Equivalent to text-xl */
+  cursor: pointer;
+}
+
+/* Styles for the modal body (the children container) */
+.modalBody {
+  flex: 1; /* Equivalent to flex-1 */
+  /* This is where the main content of your modal will sit */
+}
+
+/* Styles for the modal footer (buttons) */
+.modalFooter {
+  margin-left: auto; /* Equivalent to ml-auto */
+  width: 100%; /* Equivalent to w-[100%] */
+  padding: 12px; /* Equivalent to p-3 */
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end; /* Equivalent to justify-end */
+  gap: 8px; /* Equivalent to gap-2 (assuming 1 unit = 4px) */
+  margin-top: 16px; /* Equivalent to mt-4 (assuming 1 unit = 4px) */
+  z-index: 10;
+  background-color: #fff; /* Equivalent to bg-white */
+}
+
+/* New classes for width, height, maxHeight */
+.watch-modal-width {
+  width: var(--modal-width, 400px); /* Default to 400px if not set */
+}
+
+.watch-modal-height {
+  height: var(--modal-height, auto); /* Default to auto if not set */
+}
+
+.watch-modal-max-height {
+  max-height: var(--modal-max-height, 80%); /* Default to 80% if not set */
+}
+
+/* CSS Variables for MUI background color, if needed globally */
+/* custom modal */
+
+
+/* Styles for the span that acts as the trigger for the Popper */
+.popperTrigger {
+  cursor: pointer;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Styles for the Paper component within the Popper */
+/* You can add specific styling for the Paper here if needed,
+   e.g., background color, padding, border-radius, etc.
+   MUI's default Paper styles handle a lot of this already. */
+
+/* custompopper */
+
+
+/* CustomTabPanel styles */
+/* Container for the entire tabs component */
+.tabsContainer {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+/* Header section containing the tabs */
+.tabsHeader {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+   /* divider color */
+}
+
+/* Individual tab styling */
+.tabsTab {
+  padding-left: 8px; /* px-2 in Tailwind */
+  padding-right: 8px; /* px-2 in Tailwind */
+  font-size: 1rem;
+}
+
+.tabsTab:global(.MuiButtonBase-root:not(.Mui-selected)) {
+  color: var(--theme-text-primary);
+}
+
+/* Tab panel container */
+.tabsTabPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: auto;
+}
+
+/* Hidden state for tab panels */
+.tabsTabPanelHidden {
+  display: none;
+}
+
+/* Box inside the tab panel */
+.tabsTabPanelBox {
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  /* Scrollbar hide (if you want to implement this customly) */
+  /* This often requires specific browser prefixes or custom scrollbar styling */
+  /* For example: */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.tabsTabPanelBox::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
+
+/* customtabscomponent */
+
+
+
+.dynFormContainer {
+  padding: 20px;
+}
+
+.dynFormTitle {
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.dynFieldHelperText {
+  padding: 2px 0px;
+  color: var(--connect-color--primary-1);
+  background-color: var(--connect-color_surface--neutral-2);
+  line-height: 1;
+}
+
+.dynForm {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap:1px;
+}
+
+@media (min-width: 768px) {
+  .dynForm {
+    grid-template-columns: repeat(2, 1fr); /* Equivalent to md:grid-cols-2 in Tailwind */
+  }
+}
+
+.dynAccordion {
+  grid-column: span 2 / span 2; /* Equivalent to col-span-2 in Tailwind */
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+.dynAccordion:global(.Mui-expanded) {
+  margin: 0;
+}
+
+.dynAccordion::before {
+  height: 0px;
+}
+
+.dynAccordionSummary:global(.MuiAccordionSummary-root) {
+  padding:0;
+  padding-left: 6px;
+}
+
+.dynAccordionSummary:global(.MuiAccordionSummary-root.Mui-expanded) {
+  min-height: 40px;
+}
+
+.dynAccordionSummary :global(.MuiAccordionSummary-content) {
+  padding: 0px !important; /* sx={{ padding: '0px' }} */
+  margin: 0;
+}
+
+.dynAccordionSummaryTitle {
+  font-weight: bold;
+}
+
+.dynAccordionDetails {
+  padding: 0px 12px !important; /* sx={{padding:'0px',paddingBottom:'15px'}} */
+  padding-bottom: 15px !important; /* sx={{padding:'0px',paddingBottom:'15px'}} */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px; /* Equivalent to gap-6 in Tailwind */
+}
+
+@media (min-width: 768px) {
+  .dynAccordionDetails {
+    grid-template-columns: repeat(2, 1fr); /* Equivalent to md:grid-cols-2 in Tailwind */
+  }
+}
+
+.dynFormFieldHide {
+  display: none;
+}
+
+.dynInputFieldColSpan1 {
+  grid-column: span 1 / span 1; /* Equivalent to col-span-1 in Tailwind */
+}
+
+.dynInputFieldColSpan2 {
+  grid-column: span 2 / span 2; /* Equivalent to col-span-2 in Tailwind */
+}
+
+.dynCheckboxContainer {
+  margin-top: 3px; /* Equivalent to mt-2 in Tailwind */
+  width: 100%;
+  display: flex;
+  align-items: start;
+}
+
+.dynCheckbox {
+  align-self: center;
+}
+
+.dynCheckboxLabel {
+  margin-left: 8px; /* Equivalent to ml-2 in Tailwind */
+  font-size: 0.875rem; /* Equivalent to text-sm in Tailwind */
+  color: #555;
+}
+
+.dynTelInput {
+  width: 100%; /* Equivalent to w-[100%] in Tailwind */
+  box-shadow: none !important; /* Equivalent to shadow-none in Tailwind */
+}
+
+/* You might need to add specific styles for CustomInputLabel, CustomTextField, and CustomRichTextEditor
+if they require custom styling that isn't handled by MUI or their internal components.
+For now, assuming MUI's default styling or their internal styling is sufficient. */
+
+
+
+
+/*
+  DynamicTable.module.css
+  This file contains the styles for the DynamicTable component.
+*/
+/* Overall wrapper for the DynamicTable component */
+.dyntRootWrapper {
+  height: 100%;
+}
+
+/* Tailwind's w-[100%] */
+.dyntWidthFull {
+  width: 100%;
+}
+
+/* Tailwind's overflow-auto */
+.dyntOverflowAuto {
+  overflow: auto;
+}
+
+/* Tailwind's max-h-[100%] */
+.dyntMaxHeightFull {
+  max-height: 100%;
+}
+
+/* For horizontal scrolling for the table */
+.dyntOverflowXAuto {
+  overflow-x: auto;
+}
+
+/* Tailwind's h-[100%] */
+.dyntHeightFull {
+  height: 100%;
+}
+
+/* Box component that wraps the DataGrid, full height and width */
+.dyntBoxFullHeightWidth {
+  height: 100%;
+  width: 100%;
+}
+
+/* Specific styles for elements within the Box with `sx` prop */
+.dyntBoxFullHeightWidth :global(.actions) {
+  color: var(--mui-palette-text-secondary, #6b7280); /* Fallback */
+}
+
+.dyntBoxFullHeightWidth :global(.textPrimary) {
+  color: var(--mui-palette-text-primary, #1a202c); /* Fallback */
+}
+
+
+/* Styling for the DataGrid component itself */
+.dyntDataGrid {
+  border: 0px;
+  padding: 0px 24px;
+}
+
+/*
+  DataGrid's sx prop styles are generally complex and best handled via MUI's `sx` prop
+  or `styled` utilities for full theme integration. However, here's a direct CSS
+  translation targeting global classes where possible. Note that dynamic theme colors
+  like `alpha(theme.palette.primary.light, 0.2)` cannot be directly placed in static CSS.
+  You'd either use a fixed color or CSS variables for your theme.
+*/
+
+/* DataGrid column headers */
+.dyntDataGrid :global(.MuiDataGrid-columnHeaders) {
+  font-size: 16px;
+}
+
+/* DataGrid container (often related to inner grid structure) */
+.dyntDataGrid :global(.MuiGrid-container) {
+  border: 0px;
+}
+
+/* DataGrid cells, border colors, and filler divs */
+.dyntDataGrid :global(.MuiDataGrid-cell),
+.dyntDataGrid :global(.MuiDataGrid-withBorderColor),
+.dyntDataGrid :global(.MuiDataGrid-filler > div) {
+  border: 0px;
+}
+
+/* Alternate row background color */
+.dyntDataGrid :global(.MuiDataGrid-row:nth-child(even)) {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* Selected row background color */
+.dyntDataGrid :global(.MuiDataGrid-row.Mui-selected) {
+  /* This needs to be a fixed color or a CSS variable */
+  background-color: rgba(173, 216, 230, 0.2); /* Example: light blue with 20% opacity */
+}
+
+/* Hovered row background color and cursor */
+.dyntDataGrid :global(.MuiDataGrid-row:hover) {
+  /* This needs to be a fixed color or a CSS variable */
+  background-color: rgba(173, 216, 230, 0.1); /* Example: light blue with 10% opacity */
+  cursor: pointer;
+}
+
+/* Checkbox icon size */
+.dyntDataGrid :global(.MuiCheckbox-root .MuiSvgIcon-root) {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* EditToolbar styles */
+.dyntToolbarContainer {
+  padding: 0px;
+}
+
+.dyntToolbarContent {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 0px;
+}
+
+.dyntTableName {
+  font-size: 1.5rem; /* text-2xl */
+}
+
+.dyntTableNameCount {
+  background-color: #d1d5db; /* bg-gray-300 */
+  color: #374151; /* text-gray-800, adjust as needed for readability */
+  font-size: 0.875rem; /* text-sm */
+  padding: 1px 4px; /* p-1 */
+  vertical-align: middle; /* align-middle */
+}
+
+.dyntLastUpdated {
+  font-size: 0.75rem; /* text-xs */
+  margin-top: 8px; /* mt-2 */
+}
+
+.dyntToolbarStack {
+  align-items: center;
+}
+
+/* dynamictabletsx */
+
+
+/*
+  FieldSelector.module.css
+  This file contains the styles for the FieldSelector component.
+*/
+
+.secContainer {
+  width: 100%;
+}
+
+.secTitle {
+  /* You had 'form-title' which might be a global class.
+     If not, this is a placeholder. Adjust as needed. */
+  margin-bottom: 1rem; /* Example: add some spacing below the title */
+}
+
+.secListContainer {
+  display: flex;
+  gap: 16px; /* gap={2} in MUI theme spacing */
+}
+
+.secList {
+  flex: 1;
+  border: 1px solid #ccc; /* Matches MuiInputBase-root border */
+  height: 150px;
+  overflow: auto;
+  padding: 0; /* Remove default list padding */
+  margin: 0; /* Remove default list margin */
+  list-style: none; /* Remove list bullets */
+}
+
+
+.secActionButtons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px; /* gap={1} in MUI theme spacing */
+}
+
+.secErrorText {
+  margin-top: 8px; /* Add some space above the error message */
+}
+
+/* fieldsectortsx */
+
+
+
+.headMinHScreen {
+  min-height: 100vh;
+}
+
+.headMaxHScreen {
+  max-height: 100vh;
+}
+
+.headFlexCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.headRelative {
+  position: relative;
+}
+
+.headHeader {
+  position: sticky;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: white;
+  flex-shrink: 0;
+  transition: width, padding; /* Tailwind's transition-[width,padding] */
+}
+
+.headFlex {
+  display: flex;
+}
+
+.headJustifyBetween {
+  justify-content: space-between;
+}
+
+.headBgBlack {
+  background-color: black;
+}
+
+.headWFull {
+  width: 100%;
+}
+
+.headItemsCenter {
+  align-items: center;
+}
+
+.headGap2 {
+  gap: 0.5rem; /* For gap-2 */
+}
+
+.headH12 {
+  height: 3rem; /* For h-12 */
+}
+
+.headPx4 {
+  padding-left: 1rem;
+  padding-right: 1rem; /* For px-4 */
+}
+
+.headShadow {
+  box-shadow: var(--tw-shadow, 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)); /* Default Tailwind shadow */
+}
+
+.headFlexRow {
+  display: flex;
+  flex-direction: row;
+}
+
+.headW100 {
+  width: 100%; /* For w-[100%] */
+}
+
+.headPx3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem; /* For px-3 */
+}
+
+.headPy1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem; /* For py-1 */
+}
+
+.headSpaceX2 > *:not([hidden]) ~ *:not([hidden]) {
+  margin-left: 0.5rem; /* For space-x-2 */
+}
+
+/* Assuming text-mdPrimary is a custom color variable */
+.headTextMdPrimary {
+  color: var(--color-md-primary); /* Corrected syntax for fallback */
+}
+
+/* , #yourMdPrimaryColor */
+
+.headFontBold {
+  font-weight: bold;
+}
+
+.headP1 {
+  padding: 0.25rem; /* For p-1 */
+}
+
+.headRoundedFull {
+  border-radius: 9999px; /* For rounded-full */
+}
+
+.headTextBlack {
+  color: black;
+}
+
+.headCursorPointer {
+  cursor: pointer;
+}
+
+.headTransitionMaxWidth {
+  transition-property: max-width;
+}
+
+.headDuration500 {
+  transition-duration: 500ms;
+}
+
+.headEaseInOut {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.headWFullOpen {
+  width: 100%; /* For w-full when open */
+}
+
+.headW0Hidden {
+  width: 0;
+  visibility: hidden; /* Use visibility instead of display: none for transition */
+  opacity: 0; /* Add opacity for smoother transition effect */
+}
+
+.headPx2 {
+  /* padding-left: 0.5rem; */
+  /* padding-right: 0.5rem; */
+   /* For px-2 */
+}
+
+.headBorder0 {
+  border-width: 0;
+}
+
+.headOutline0 {
+  outline: 2px solid transparent; /* Mimics outline-0 in Tailwind */
+  outline-offset: 2px;
+}
+
+.headPy1Input {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem; /* For py-1 on input */
+}
+
+.headH5 {
+  height: 1.25rem; /* For h-5 */
+}
+
+/* Assuming background.primary is a custom color variable */
+.headBackgroundPrimary {
+  background-color: var(--background-primary); /* Corrected syntax for fallback */
+}
+/* , #yourBackgroundColor */
+
+
+/* Assuming bg-mdPrimaryContainer is a custom color variable */
+.headBgMdPrimaryContainer {
+  background-color: var(--color-md-primary-container); /* Corrected syntax for fallback */
+}
+/* , #yourMdPrimaryContainerColor */
+
+.headFlex1 {
+  flex: 1; /* For flex-1 */
+}
+
+.headMinHFull {
+  min-height: 100%;
+}
+
+.headHFull {
+  height: 100%;
+}
+
+.headPt0 {
+  padding-top: 0; /* For pt-0 */
+}
+
+.headOverflowAuto {
+  overflow: auto;
+}
+
+.headScrollbarHide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.headScrollbarHide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.headBottom0 {
+  bottom: 0;
+}
+
+/* This replaces the original gradientStyle's width and height for the nav sidebar */
+.headNavSidebar {
+  width: 50px;
+  height: 100%; /* Original div used height: '100%', not '100vh' */
+}
+
+.headP2 {
+  padding: 0.5rem; /* For p-2 */
+}
+
+.headSpaceY2_5 > *:not([hidden]) ~ *:not([hidden]) {
+  margin-top: 0.625rem; /* For space-y-2.5 */
+}
+
+.headGroup {
+  /* For Tailwind's 'group' functionality, if used for group-hover,
+     you'd need to target nested elements like .group:hover .group-item */
+}
+
+.headWFullButton {
+  width: 100%; /* For w-full on button */
+}
+
+.headP5px {
+  padding: 5px; /* For p-[5px] */
+}
+
+.headHoverBgBlack:hover {
+  background-color: black;
+}
+
+.headRoundedFullButton {
+  border-radius: 9999px; /* For rounded-full on button */
+}
+
+.headTransition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms; /* Default Tailwind transition */
+}
+
+.headBgBlackBorder {
+  background-color: black;
+  border: 1px solid #15803d; /* Tailwind green-700 */
+}
+
+.headBorderTransparent {
+  border: 1px solid transparent;
+}
+
+.headMaxH100 {
+  max-height: 100%;
+}
+
+.headMinH100 {
+  min-height: 100%;
+}
+
+.headOverflowScroll {
+  overflow: scroll;
+}
+
+/* Header.module.css */
+
+
+
+.mailFormContainer {
+  padding: 20px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mailForm {
+  display: grid;
+  gap: 16px;
+  /* You can adjust grid columns based on your layout needs, e.g., for responsive design */
+  grid-template-columns: 1fr; 
+}
+
+.mailInputField {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* For larger screens (xxl breakpoint based on your original code's xxl) */
+@media (min-width: 1920px) { /* Assuming xxl is around 1920px or adjust as needed */
+  .mailInputField {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.mailTypography {
+  width: 80px; /* Fixed width for labels */
+  flex-shrink: 0; /* Prevent label from shrinking */
+}
+
+/* Adjustments for MuiChipsInput padding */
+.mailChipsInput .MuiInputBase-root {
+  padding: 0px !important;
+}
+
+/* Adjustments for CustomTextField padding */
+.mailCustomTextField .MuiInputBase-root {
+  padding: 0px !important;
+}
+
+.mailActionButtons {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mailRightActionButtons {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* EmailForm.module.css */
+
+
+
+.panelToggleButton {
+  position: absolute;
+  width: 12px;
+  height: 60px;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Equivalent to shadow */
+  /* border: 1px solid; */
+  border-radius: 4px; /* Equivalent to rounded */
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: col-resize;
+}
+
+.panelIndicatorBar {
+  position: absolute;
+  width: 3px;
+  height: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Equivalent to shadow-2xl, adjust values as needed */
+  z-index: 99;
+}
+
+.panelInnerBarsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px; /* Adjusted from space-x-0.75, assuming 0.75rem is roughly 3px */
+}
+
+.panelInnerBar {
+  min-width: 0.5px;
+  height: 35px;
+}
+
+
+/* SidePanelToggleButton.module.css */
+
+
+.buttonContainer {
+  /* You can add styles for the div wrapping the IconButton and Menu if needed */
+}
+
+.buttonIcon {
+  /* Styles for the ColorLensIcon can be placed here if you want to override MUI's default */
+  /* For example, if you want a specific size or color that isn't handled by the icon's props */
+}
+
+.buttonMenu {
+  /* color: white; */
+}
+
+.buttonMenuItem {
+  /* Styles for each MenuItem within the Menu */
+}
+
+
+/* ThemesButton.module.css */
+
+
+
+/* Overall wrapper for the CustomTable component */
+
+
+
+/* customtable.module.css */
+
+
+/* Container for the entire TreeView component */
+.treeviewScrollContainer {
+  overflow-y: auto;
+  /* Custom scrollbar-hide equivalent */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.treeviewScrollContainer::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Background color when displayIcons is true */
+.treeviewBackgroundGrey {
+  background-color: #f5f5f5; /* theme.palette.grey[50] */
+}
+
+/* Styling for the content within a TreeItem label */
+.treeviewLabelContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Styling for the count span in the TreeItem label */
+.treeviewLabelCount {
+  font-size: 12px;
+  background-color: #75757f;
+  color: white;
+  padding: 0px 5px;
+  border-radius: 2px;
+}
+
+/*
+  MUI sx prop styles are integrated directly into the component via the `sx` prop.
+  For class-based styling, you would typically use `styled` components or `makeStyles`
+  from `@mui/styles` (for v4) or the `sx` prop directly (for v5+).
+  However, since you explicitly asked for module.css, I've commented out the original `sx`
+  structure and provided the equivalent CSS where possible, mainly for the `TreeItem` content.
+  Some complex selectors like `& .${treeItemClasses.content}.${treeItemClasses.selected}.${treeItemClasses.focused}`
+  are best handled by MUI's `sx` prop or `styled` utility for proper integration with MUI's
+  internal class names.
+*/
+
+/* Example of how some MUI classes would be targeted in global CSS,
+   but this is generally not recommended for MUI components as it bypasses
+   MUI's theming and specificity management.
+   The `sx` prop in the component above handles these.
+
+.MuiTreeItem-content.Mui-selected.Mui-focused {
+  background-color: transparent !important;
+}
+
+.MuiTreeItem-content.Mui-selected {
+  background-color: transparent !important;
+}
+
+.MuiTreeItem-content {
+  padding-top: 5.6px; // theme.spacing(0.7) assuming theme.spacing(1) is 8px
+  padding-bottom: 5.6px;
+}
+
+.MuiTreeItem-root {
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12); // Assuming theme.palette.borderColor is similar to divider
+  border-radius: 0;
+}
+
+.MuiTreeItem-root[aria-selected="true"]:not([aria-expanded]) {
+  background-color: #D8EBE7;
+  border-left: 4px solid green; // theme.spacing(0.5) assuming theme.spacing(1) is 8px
+}
+
+ul.MuiCollapse-root {
+  padding-left: 32px; // theme.spacing(4) assuming theme.spacing(1) is 8px
+}
+*/
+
+/* treeview.module.css */

@@ -1,0 +1,348 @@
+/* src/app/pages/home.module.css
+
+.container {
+  padding: 1.5rem;
+  min-height: 100%;
+  width: 100%;
+  max-height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.mainHeading {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.subText {
+  font-size: 0.9rem;
+}
+
+.wordCard {
+  padding: 1rem;
+  width: 16rem;
+  border: 2px solid var(  --connect-color--border-solid);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.word {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  height: 2.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--tw-shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.alertsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .alertsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.alertItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+} */
+
+/* Custom Text Colors */
+
+/* 
+.orangeText {
+  color: var(  --connect-color--orange-500);
+}
+
+.redText {
+  color: var(  --connect-color--red-500);
+}
+
+.greenText {
+  color: var(  --connect-color--green-500);
+}
+
+.blueText {
+  color: var(  --connect-color--blue-500);
+}
+
+.indigoText {
+  color: var(  --connect-color--indigo-500);
+}
+
+.attendanceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .attendanceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.attendanceRight {
+  max-height: 400px;
+}
+
+.performanceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .performanceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .performanceGrid {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.pieSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: 100%;
+}
+
+.barSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+} */
+
+
+/* src/app/pages/home.module.css */
+
+
+.container {
+  padding: 1.5rem;
+  min-height: 100%;
+  width: 100%;
+  max-height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  /* Use the CSS variable for background color */
+  background-color: var(--theme-background-paper);
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.mainHeading {
+  font-size: 1.5rem;
+  font-weight: bold;
+  /* Use the CSS variable for text color */
+  color: var(--theme-text-primary);
+}
+
+.subText {
+  font-size: 0.9rem;
+  /* Use the CSS variable for text color */
+  color: var(--theme-text-secondary);
+}
+
+.wordCard {
+  padding: 1rem;
+  width: 16rem;
+  border: 2px solid var(--connect-color--border-solid);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.word {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* New class for the word meaning text, using the CSS variable */
+.wordMeaningText {
+  color: var(--theme-text-secondary);
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  /* Use the CSS variable for text color */
+  color: var(--theme-text-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  height: 2.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--tw-shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.alertsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .alertsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.alertItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Custom Text Colors */
+.orangeText {
+  color: var(--connect-color--orange-500);
+}
+
+.redText {
+  color: var(--connect-color--red-500);
+}
+
+.greenText {
+  color: var(--connect-color--green-500);
+}
+
+.blueText {
+  color: var(--connect-color--blue-500);
+}
+
+.indigoText {
+  color: var(--connect-color--indigo-500);
+}
+
+.attendanceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .attendanceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.attendanceRight {
+  max-height: 400px;
+}
+
+.performanceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .performanceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .performanceGrid {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.pieSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: 100%;
+}
+
+.barSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}

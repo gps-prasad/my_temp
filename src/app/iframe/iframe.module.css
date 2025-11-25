@@ -1,0 +1,7 @@
+.iframeModalFooter {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    background-color: white;
+}

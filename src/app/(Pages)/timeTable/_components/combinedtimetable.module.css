@@ -1,0 +1,675 @@
+/* --- combinedtimetable.module.css --- */
+
+
+/* --- WeekPicker.module.css --- */
+/* WeekPicker.module.css */
+
+.baseDay {
+  border-radius: 0;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.outsideCurrentMonth {
+  background-color: var(  --connect-color--background-calender);
+  color: var(  --connect-color--border-row);
+}
+
+.pastDay {
+  color: var(  --connect-color--border-row);
+}
+
+.selectedDay {
+  background-color: var(    --connect-color--background-indigo-calender);
+  color:var(  --connect-color--background-white);
+}
+
+.baseDay:hover, .outsideCurrentMonth:hover, .pastDay:hover, .selectedDay:hover {
+  background-color: inherit;
+}
+
+.selectedDay:hover {
+  background-color: var(--connect-color--background-indigo-calender);
+}
+
+.startEdge {
+  border-top-left-radius: 50%;
+  border-bottom-left-radius: 50%;
+}
+
+.endEdge {
+  border-top-right-radius: 50%;
+  border-bottom-right-radius: 50%;
+}
+
+.weekStartRounding {
+  border-radius: 50% 0 0 50%;
+}
+
+.weekEndRounding {
+  border-radius: 0 50% 50% 0;
+}
+
+.today {
+  position: relative;
+    color:var(  --connect-color--background-white);
+}
+
+.today::before {
+  content: var(--day);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: var(--today-bg-color,rgb(79, 82, 189));
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+   color:var(  --connect-color--background-white);
+}
+
+.MuiPickersDay-root:not(.Mui-selected) {
+  border: none;
+}
+
+/* --- SubjectDetailsPanel.module.css --- */
+.scrollbarHide {
+  /* scrollbar-width: none; */
+  -ms-overflow-style: none;
+}
+.scrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+.container {
+  min-width: 300px;
+  width: 100%;
+  padding-left: 0;
+  padding: 16px;
+  background-color: var(  --connect-color--background-white);
+  /* overflow-y: auto; */
+  max-height: calc(100vh - 150px);
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.title {
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+/* --- SubjectDetailsForms.module.css --- */
+.scrollbarHide {
+  /* scrollbar-width: none; */
+  -ms-overflow-style: none;
+}
+.scrollbarHide::-webkit-scrollbar {
+  display: none;
+}
+
+.mt4 {
+  margin-top: 1rem;
+}
+
+.fontMedium {
+  font-weight: 500;
+}
+
+/* --- LearningJourneyForm.module.css --- */
+/* --- forms.module.css --- */
+
+.lrjcontainer {
+  background: var(  --connect-color--background-white);
+  border-radius: 8px;
+  box-shadow: var(  --connect-shadow--irgcon);
+  padding: 0.5rem 1.5rem;
+  height: 100%;
+}
+
+.lrjform {
+  display: flex;
+  flex-direction: column;
+}
+
+.lrjsectionTitle {
+  font-weight: 600;
+  margin-bottom: calc(2 * var(--mui-spacing));
+}
+
+.lrjdivider {
+  margin: calc(2 * var(--mui-spacing)) 0;
+}
+
+.lrjfieldSpacing {
+  margin-bottom: calc(2 * var(--mui-spacing));
+}
+
+@media (max-width: 600px) {
+  .lrjcontainer {
+    padding: 1rem 0.5rem;
+  }
+}
+
+.lrjFormContainer  {
+  padding: 0px 15px 15px 15px;
+  margin: 20px 0px 0px 0px;
+  min-width:100%;
+}
+.lrjFormTitle {
+  margin-bottom: 15px;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 20px;
+}
+.lrjMuiInputBaseInputAdornedStart {
+  box-shadow: none;
+}
+.lrjMuiInputBaseMultiline {
+  padding: 0px ;
+}
+.lrjInputField {
+  margin: 0px 0px;
+}
+.lrjGridForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+
+/* timetablegridtsx */
+
+/* TimetableGrid.module.css */
+
+.timegridContainer {
+  overflow: auto;
+  max-height: 100%;
+  width: 100%;
+  min-width: 300px;
+  box-sizing: border-box;
+}
+
+.timegridPaper {
+  min-width: 300px;
+  border: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.timegridStickyHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--timegrid-header-bg-color, #f3f4f6); /* bg-gray-100 */
+}
+
+.timegridCalendarNameWrapper {
+  border-bottom: 1px solid var(--timegrid-primary-light);
+}
+
+.timegridCalendarName {
+  padding: 2px 0.5rem;
+  font-size: 14px;
+  border-top-left-radius: 0.375rem; /* rounded-t-md */
+  border-top-right-radius: 0.375rem; /* rounded-t-md */
+  display: inline-block;
+  gap: 0.5rem; /* space-x-2 */
+  background-color: var(--timegrid-primary-light);
+  color: white;
+}
+
+.timegridCloseButton {
+  z-index: 1;
+  color: white;
+  width: 15px;
+  height: 15px;
+  padding: 0px;
+  background-color: rgba(0, 0, 0, 0.2);
+  margin-left: 8px;
+}
+
+.timegridCloseIcon {
+  font-size: 12px;
+}
+
+.timegridHeaderRow {
+  /* overflow-y: auto; */
+  display: flex;
+  flex-direction: row;
+  background-color: white;
+  border-bottom: 1px solid var(--timegrid-border-color);
+}
+
+.timegridISTColumn {
+  background-color: white;
+  padding: 2px 4px;
+  width: 60px;
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-right: 1px solid var(--timegrid-border-color);
+}
+
+.timegridDayHeader {
+  padding: 2px 4px;
+  min-width: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+
+.timegridDayHeaderDay {
+  flex: 1;
+  font-size: 0.75rem;
+  background-color: white;
+}
+
+.timegridDayHeaderDate {
+  font-size: 0.75rem;
+  background-color: white;
+}
+
+.timegridMainContent {
+  position: relative;
+  scrollbar-width: none;
+  height: 100%;
+}
+
+.timegridTimeMarkerContainer {
+  width: 100%;
+  z-index: 9;
+  position: absolute;
+  top: var(--timegrid-time-marker-pos);
+  display: flex;
+}
+
+.timegridTimeMarkerLabelContainer {
+  width: 60px;
+  min-width: 60px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  font-size: 0.65em;
+  padding: 0;
+}
+
+.timegridTimeMarkerLabel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.55rem;
+  padding-right: 4px;
+  color: var(--timegrid-primary-dark);
+}
+
+.timegridTimeMarkerLine {
+  flex: 1;
+  height: 0.3px;
+  background-color: rgba(114, 116, 202, 0.75);
+  margin: 8px 0px;
+}
+
+.timegridHourlySlot {
+  display: flex;
+  flex-direction: row;
+  background-color: wheat; /* This color needs to be replaced or parameterized */
+  min-height: 60px;
+}
+
+.timegridTimeColumn {
+  height: 102px;
+  min-height: 102px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  width: 60px;
+  min-width: 60px;
+  border-right: 1px solid var(--timegrid-border-color);
+  border-bottom: 1px solid var(--timegrid-border-color);
+  background-color: white;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 0.65em;
+  padding: 0;
+}
+
+.timegridTimeColumnLabel {
+  font-size: 0.75rem;
+  align-self: flex-end;
+  padding-right: 4px;
+}
+
+.timegridDayCell {
+  height: 102px;
+  min-height: 102px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  border-right: 1px solid var(--timegrid-border-color);
+  border-bottom: 1px solid var(--timegrid-border-color);
+  background-color: white;
+  flex-direction: column;
+  padding: 0;
+}
+
+.timegridQuarterHourLine {
+  flex: 1;
+  width: 100%;
+  border-bottom: 1px dashed var(--timegrid-border-color);
+}
+
+.timegridQuarterHourLine:last-child {
+  border-bottom: none;
+}
+
+.timegridOverlayContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.timegridOverlayEmptyColumn {
+  width: 60px;
+  background-color: transparent;
+  border-right: 1px solid var(--timegrid-border-color);
+}
+
+.timegridDayOverlayCell {
+  height: 102px;
+  min-height: 102px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  height: 100%;
+  background-color: transparent;
+  position: relative;
+  padding: 0;
+  border-right: 1px solid var(--timegrid-border-color);
+}
+
+.timegridClassBlock {
+  width: calc(100% - 4px); /* Adjusted for padding/gap */
+  border-radius: 0.125rem;
+  padding-left: 5px;
+  /* background: repeating-linear-gradient(-45deg, var(--timegrid-class-color-darkened), var(--timegrid-class-color-darkened) 4px, #fff 4px, #fff 5px); */
+  background-image: repeating-linear-gradient(-45deg, var(--timegrid-class-color-darkened), var(--timegrid-class-color-darkened) 10px, #fff 7px, #fff 11px);
+  background-repeat: repeat;
+  background-position: left top;
+  background-origin: border-box;
+  background-size: 15px 6px;
+  height: 17px;
+  position: absolute;
+  cursor: pointer;
+  top: var(--timegrid-class-top);
+  left: var(--timegrid-class-left);
+}
+
+.timegridClassBlock:hover {
+  border: 1px solid var(--timegrid-primary-main);
+  box-shadow: 0px 1px 1px gray;
+}
+.timegridAlldayEventOverlayCell {
+  padding:0px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: start;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  background-color: transparent;
+  position: relative;
+}
+
+.timegridClassContent {
+  height: 100%;
+  width: 100%;
+  background-color: var(--timegrid-class-color);
+  border-top-right-radius: 0.125rem;
+  border-bottom-right-radius: 0.125rem;
+  padding: 8px 8px 8px 3px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0.25rem; /* 0.25 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timegridAlldayEventBlock {
+  border-radius: 0.125rem 0.2rem 0.2rem 0.125rem;
+  background-image: repeating-linear-gradient(-45deg, #F27101, #F27101 10px, #fff 7px, #fff 11px);
+  background-repeat: repeat;
+  background-position: left top;
+  background-origin: border-box;
+  background-size: 15px 6px;
+
+  padding-left: 5px;
+  height: var(--timegrid-class-height);
+  cursor: pointer;
+}
+
+.timegridAlldayEventPaddingBlock {
+  width: 100%;
+  background: transparent;
+  height: 20px;
+}
+
+.timegridAlldayEventContent {
+  height: calc(100% - 1px);
+  width: 100%;
+  background-color: var(--timegrid-class-color);
+  border-radius: 0 0.125rem 0.125rem 0;
+  padding: 2px 3px; /* 1rem converted to px */
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0.25rem; /* 0.25 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timegridClassDetails {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 3;
+  overflow: hidden;
+  gap: 0.2rem; /* 0.2 */
+}
+
+.timegridClassStrong {
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.timegridClassSpan {
+  font-size: 0.75rem;
+}
+
+.timegridButtonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timegridButtonH {
+  font-size: 0.5rem;
+  padding: 2px;
+  border-radius: 9999px; /* 10 */
+  color: black;
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px;
+  background-color: #fde68a;
+}
+
+.timegridButtonH:hover {
+  background-color: #fcd34d;
+}
+
+.timegridButtonC {
+  font-size: 0.5rem;
+  padding: 2px;
+  border-radius: 9999px; /* 10 */
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px;
+  background-color: #a7f3d0;
+}
+
+.timegridButtonC:hover {
+  background-color: #6ee7b7;
+}
+
+.timegridBreakAssembly {
+  width: calc(100% - 4px); /* Adjusted for padding/gap */
+  height: var(--timegrid-break-height);
+  position: absolute;
+  cursor: pointer;
+  top: var(--timegrid-break-top);
+  left: 0;
+  padding: 0px;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  border-radius: 0.125rem; /* 2 */
+  overflow: hidden;
+  background: #fce6c5;
+}
+
+.timegridBreakAssembly:hover {
+  border: 1px solid var(--timegrid-primary-main);
+  box-shadow: 0px 1px 1px gray;
+}
+
+.timegridBreakAssemblyLeftEdge {
+  width: 5px;
+  min-width: 5px;
+  height: 100%;
+  background-image: repeating-linear-gradient(-45deg, #F27101, #F27101 10px, #fff 7px, #fff 11px);
+  background-repeat: repeat;
+  background-position: left top;
+  background-origin: border-box;
+  background-size: 15px 6px;
+  border-top-left-radius: 0.125rem;
+  border-bottom-left-radius: 0.125rem;
+  flex-shrink: 0;
+}
+
+.timegridBreakAssemblyContent {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: start;
+  padding: 8px 0px 0px 3px; /* 1rem converted to px */
+  font-size: 0.85rem;
+  flex-direction: row;
+  justify-content: space-between;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.timegridBreakAssemblyDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 3;
+  overflow: hidden;
+  gap: 0.2rem; /* 0.2 */
+}
+
+.timegridBreakAssemblyLabel {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.timegridBreakCommon {
+  width: 100%;
+  height: var(--timegrid-break-height);
+  position: absolute;
+  cursor: pointer;
+  top: var(--timegrid-break-top);
+  left: 0;
+  padding: 0px;
+}
+
+.timegridBreakCommonBackground {
+  height:100%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  background-image: repeating-linear-gradient(-45deg, #F27101, #F27101 10px, #fff 7px, #fff 11px);
+  background-repeat: repeat;
+  background-position: left top;
+  background-origin: border-box;
+  background-size: 15px 6px;
+}
+
+.timegridBreakCommonContentWrapper {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  padding-left: 5px;
+}
+
+.timegridBreakCommonContent {
+  background-color: #fce6c5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--timegrid-border-color);
+  padding: var(--timegrid-break-padding);
+}
+
+.timegridBreakCommonLabel {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: var(--timegrid-break-label-line-height);
+}
+
+.timegridModal {
+  display: none; /* Hidden on large screens */
+  overflow-y: scroll;
+  height: 100px;
+}
+
+/* Responsive adjustments for day headers */
+@media (min-width: 1200px) {
+  .timegridDayHeaderDay {
+    font-size:12px /* Larger font for full day name */
+  }
+}
+ /* 0.75rem; */

@@ -1,0 +1,96 @@
+/* listPage.module.css */
+
+.dragHandler {
+  width: 10px;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(  --connect-color--background-white);
+  z-index: 10;
+}
+
+.dragStripe {
+  width: 4px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: var(  --connect-color--background-alert-blue); /* Tailwind blue-500 */
+}
+
+
+.listPageContainer {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  height: 100%; /* h-[100%] */
+  width: 100%; /* ensures it takes full width of its parent */
+}
+
+/* .listPageBreadcrumbs {
+  position: sticky; 
+  top: 0; 
+  background-color: #f3f4f6;
+  box-shadow: 10px 3px 24px 15px rgba(0, 0, 0, 0.05);
+  z-index: 10; 
+} */
+/* sticky */
+/* Important for sticky to work */
+ /* bg-gray-100 */
+   /* shadow-sm */
+ /* Ensure it stays above content when scrolling */
+ 
+.listPageBreadcrumbs {
+  position: sticky; /* sticky */
+  top: 0; /* Important for sticky to work */
+  background-color: #f3f4f6; /* bg-gray-100 */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); /* shadow-sm - Modified for a softer shadow */
+  z-index: 10; /* Ensure it stays above content when scrolling */
+}
+
+.listPageMainContent {
+  display: flex;
+  overflow: auto;
+  height: 100%; /* h-[100%] */
+  position: relative; /* relative */
+  flex: 1; /* ensures it takes remaining height */
+}
+
+.listPageTreeViewPanel {
+  border-right: 1px solid var(--list-page-divider-color); /* border-r, borderColor:theme.palette.divider */
+  overflow: auto;
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none;  /* For IE and Edge */
+  width: var(--list-page-treeview-panel-width); /* Dynamic width */
+  color: var(--list-page-text-primary-color); /* color:theme.palette.text.primary */
+  flex-shrink: 0; /* Prevent shrinking when content needs more space */
+}
+
+/* Hide scrollbar for webkit browsers */
+.listPageTreeViewPanel::-webkit-scrollbar {
+  display: none;
+}
+
+.listPageTreeViewPanelHidden {
+  display: none; /* hidden */
+}
+
+.listPageContentArea {
+  flex: 1; /* flex-1 */
+  display: flex; /* flex */
+  flex-direction: row; /* flex-row */
+  overflow: scroll; /* overflow-scroll */
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none;  /* For IE and Edge */
+  max-height: 100%; /* max-h-[100%] */
+}
+
+/* Hide scrollbar for webkit browsers */
+.listPageContentArea::-webkit-scrollbar {
+  display: none;
+}
+
+/* Note: SidePanelToggleButton's internal styles for toggleButtonStyles
+   and indicatorBarStyles are assumed to be handled within that component
+   and accept standard CSS properties or variables. */

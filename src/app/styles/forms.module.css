@@ -1,0 +1,52 @@
+ .formContainer  {
+    padding: 0px 24px 24px 24px;
+    margin: 20px 0px 0px 0px;
+    min-width:100%;
+  }
+  .formTitle {
+    margin-bottom: 15px;
+    margin-top: 0px;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  .MuiInputBase-inputAdornedStart {
+    box-shadow: none;
+  }
+  .MuiInputBase-multiline {
+    padding: 0px ;
+  }
+  .inputField {
+    margin: 0px 0px;
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+
+  /* .formContainer  {
+    padding: 0px 15px 15px 15px;
+    margin: 20px 0px 0px 0px;
+    min-width:100%;
+}
+.formTitle {
+    margin-bottom: 15px;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 20px;
+}
+.MuiInputBase-inputAdornedStart {
+    box-shadow: none;
+}
+.MuiInputBase-multiline {
+    padding: 0px ;
+}
+.inputField {
+    margin: 0px 0px;
+}
+.form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+} */

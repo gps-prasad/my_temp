@@ -1,0 +1,351 @@
+.container {
+    width: 100%;
+    padding: 16px 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .titleContainer {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #2c323f;
+    text-transform: capitalize;
+  }
+  
+  .tag {
+    background-color: #A8A8B0;
+    border-radius: 2px;
+    display: block;
+    line-height: 24px;
+    text-align: center;
+    width: 34px;
+    height: 24px;
+    font-size: 0.875rem;
+    padding: 0 8px;
+    vertical-align: middle;
+  }
+  
+  .lastUpdated {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .filterContainer {
+    padding: 0 12px;
+    width: 100%;
+  }
+  
+  .filterBox {
+    width: 100%;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: #f9fafb;
+    overflow-y: auto;
+    border: 1px solid var(--mui-palette-divider);
+  }
+  
+  .dataGridWrapper {
+    height: 100%;
+    width: 100%;
+    overflow: auto;
+    max-height: 100%;
+  }
+  
+  .dataGridInner {
+    height: 100%;
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .dataGridBox {
+    height: 100%;
+    width: 100%;
+    border: 0px;
+  }
+  
+  /* DataGrid MUI-specific overrides */
+  
+  .customDataGrid .MuiDataGrid-main {
+    padding: 0px 16px 16px 16px;
+  }
+  
+  
+  .customDataGrid .MuiDataGrid-menuIcon {
+    display: none;
+  }
+  
+  .customDataGrid .MuiDataGrid-columnHeader,
+  .customDataGrid .MuiDataGrid-filler {
+    background-color: white;
+    border: none !important;
+    outline: none !important;
+  }
+  
+  .customDataGrid .MuiDataGrid-columnHeader:hover .MuiDataGrid-columnSeparator,
+  .customDataGrid .MuiDataGrid-filler:hover .MuiDataGrid-columnSeparator {
+    color: var(--mui-palette-TableCell-border);
+  }
+  
+  .customDataGrid .MuiDataGrid-columnHeaderTitle {
+    font-weight: 800;
+  }
+  
+  .customDataGrid .MuiDataGrid-columnSeparator {
+    color: white;
+  }
+  
+  .customDataGrid .MuiGrid-container {
+    border: 0px;
+  }
+  
+  .customDataGrid .MuiDataGrid-cell,
+  .customDataGrid .MuiDataGrid-withBorderColor,
+  .customDataGrid .MuiDataGrid-filler > div {
+    border: 0px;
+  }
+  
+  .customDataGrid .MuiDataGrid-row:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  
+  .customDataGrid .MuiCheckbox-root .MuiSvgIcon-root {
+    width: 18px;
+    height: 18px;
+  }
+
+.stackContainer {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 0.5rem; /* spacing={1} = 8px → 0.5rem (here using 0.25rem = 4px, adjust as needed) */
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.filterButton {
+    /* padding: 2px; */
+    height: 32px;
+    width: 32px;
+    border-radius: var(--mui-shape-borderRadius);
+    border: 1px solid rgba(79, 82, 189, 0.5);
+    color: var(--mui-palette-primary-main);
+}
+
+.outerWrapper {
+    height: 100%;
+    width: 100%;
+    overflow: auto;
+    max-height: 100%;
+  }
+  
+  .innerWrapper {
+    height: 100%;
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .dataGridBox {
+    height: 100%;
+    width: 100%;
+  }
+  
+  /* MUI DataGrid class overrides */
+  .customDataGrid {
+    border: 0px;
+  }
+  
+  .customDataGrid :global(.MuiDataGrid-columnHeaders) {
+    font-size: 16px;
+  }
+
+  .customDataGrid :global(.MuiDataGrid-columnHeader){
+    padding: 8px;
+  }
+
+  .customDataGrid :global(.MuiDataGrid-columnHeaderTitleContainerContent) {
+    justify-content: center;
+  }
+  
+  .customDataGrid .MuiDataGrid-main {
+    padding: 0px 16px 16px 16px;
+  }
+  
+  .customDataGrid :global(.MuiDataGrid-cell) {
+    padding: 8px;
+    line-height: 19px;
+  }
+  
+  .customDataGrid .MuiDataGrid-menuIcon {
+    display: none;
+  }
+  
+  .customDataGrid :global(.MuiDataGrid-columnHeader),
+  .customDataGrid :global(.MuiDataGrid-filler) {
+    background-color: white;
+    border: none !important;
+    outline: none !important;
+  }
+  
+  .customDataGrid .MuiDataGrid-columnHeader:hover .MuiDataGrid-columnSeparator,
+  .customDataGrid .MuiDataGrid-filler:hover .MuiDataGrid-columnSeparator {
+    color: var(--mui-palette-TableCell-border);
+  }
+  
+  .customDataGrid .MuiDataGrid-columnHeaderTitle {
+    font-weight: 800;
+  }
+  
+  .customDataGrid .MuiDataGrid-columnSeparator {
+    color: white;
+  }
+  
+  .customDataGrid .MuiGrid-container {
+    border: 0px;
+  }
+  
+  .customDataGrid .MuiDataGrid-cell,
+  .customDataGrid .MuiDataGrid-withBorderColor,
+  .customDataGrid .MuiDataGrid-filler > div {
+    border: 0px;
+  }
+  
+  .customDataGrid .MuiDataGrid-row:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  
+  .customDataGrid .MuiCheckbox-root .MuiSvgIcon-root {
+    width: 18px;
+    height: 18px;
+  }
+
+  .filtersContainer {
+    flex: 1;
+    padding-top: 0.75rem; /* py-3 */
+    padding-bottom: 0.75rem;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* space-y-6 */
+  }
+  
+  .filterListWrapper {
+    flex: 1;
+    min-height: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* space-y-2 */
+  }
+  
+  .addConditionButtonWrapper {
+    text-align: left;
+    width: 50%;
+  }
+  
+  .filterRow {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+    width: 100%;
+  }
+  
+  .filterColumn {
+    flex: 1;
+    overflow-y: hidden;
+  }
+
+  .filterColumn :global(.MuiPickersTextField-root) {
+    width: 100%;
+  }
+  
+  .filterActions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-right: 10px;
+  }
+
+  .filterActions Button {
+    min-width: 45px;
+  }
+  
+  .andButton {
+    height: 24px;
+    min-width: 20px;
+  }
+  
+  .deleteButton {
+    height: 24px;
+    padding: 0;
+    position: relative;
+    left: -5px;
+  }
+  
+
+  
+  .sortFiltersContainer {
+    flex: 1;
+    padding-top: 0.75rem; /* py-3 */
+    padding-bottom: 0.75rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* space-y-6 */
+  }
+  
+  .sortListWrapper {
+    flex: 1;
+    max-height: 100px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* space-y-2 */
+  }
+  
+  .sortRow {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .sortRowInner {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+  
+  .addSortButtonWrapper {
+    text-align: start;
+    width: 50%;
+  }
+  
+  .sortFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-right: 10px;
+  }
+
+  .sortFooter Button {
+    min-width: 40px;
+  }
+  
+  .smallIconButton {
+    height: 24px;
+    padding: 0;
+    position: relative;
+    left: -5px;
+  }
+  
+  
+  
+  

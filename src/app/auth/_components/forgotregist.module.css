@@ -1,0 +1,18 @@
+/* forgotPassword.module.css */
+
+.forDialogPaper {
+  background-image: none;
+}
+
+.forDialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Equivalent to MUI's spacing(2) if spacing(1) is 8px */
+  width: 100%;
+}
+
+.forDialogActions {
+  padding-bottom: 24px; /* Equivalent to MUI's spacing(3) if spacing(1) is 8px */
+  padding-left: 24px;   /* Equivalent to MUI's spacing(3) if spacing(1) is 8px */
+  padding-right: 24px;  /* Equivalent to MUI's spacing(3) if spacing(1) is 8px */
+}

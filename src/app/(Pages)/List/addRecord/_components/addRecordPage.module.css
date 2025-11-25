@@ -1,0 +1,241 @@
+/* addRecordPage.module.css */
+
+/* AddRecordPage Container */
+.addRecordPageContainer {
+  height: 100%; /* h-[100%] */
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  overflow: auto; /* overflow-auto */
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For IE and Edge */
+}
+
+.addRecordPageContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* CustomBreadcrumbs Styling */
+.addRecordPageBreadcrumbs {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow */
+  position: sticky; /* sticky */
+  top: 0; /* Necessary for sticky positioning */
+  z-index: 10; /* Ensure it's above other content */
+}
+
+/* CustomTabsComponent Wrapper */
+.addRecordPageTabsContent {
+  flex: 1; /* flex-1 */
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  overflow: auto; /* overflow-auto */
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For IE and Edge */
+}
+
+.addRecordPageTabsContent::-webkit-scrollbar {
+  display: none;
+}
+
+/* Content Component Styles */
+.contentHeader {
+  padding: 8px; /* p-2 (assuming 1 unit = 4px) */
+  max-height: 100px; /* max-h-[100px] */
+  border-radius: 0; /* rounded-none */
+  border: 0; /* border-0 */
+  display: flex; /* flex */
+  justify-content: space-between; /* justify-between */
+  align-items: center; /* items-center */
+  box-shadow: none; /* shadow-none */
+}
+
+.contentHeaderInner {
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  width: 100%; /* w-full */
+  padding: 12px 8px; /* px-2 py-3 */
+}
+
+.contentHeaderTitleActions {
+  display: flex; /* flex */
+  justify-content: space-between; /* justify-between */
+}
+
+.contentHeaderTitle {
+  font-size: 2.25rem; /* text-4xl */
+  font-weight: 600; /* font-semibold */
+}
+
+.contentHeaderActions {
+  display: flex; /* flex */
+  gap: 8px; /* gap-2 (assuming 1 unit = 4px) */
+  margin-left: auto; /* ml-auto */
+  align-items: stretch; /* items-stretch */
+}
+
+/* Button specific styles - typically handled by MUI theme, but for Tailwind conversion: */
+.saveButton {
+  color: #0891b2; /* text-cyan-600 */
+  /* You might need to add border and background for outlined/contained variants if MUI defaults are not desired */
+}
+
+.deleteButton {
+  color: #0891b2; /* text-cyan-600 */
+  /* You might need to add background for contained variant if MUI defaults are not desired */
+}
+
+
+/* AppRightSidebar Styles */
+.appRightSidebar {
+  background-color: #9fd4e3; /* inline style */
+  position: sticky; /* sticky */
+  height: 100%; /* h-[100%] */
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  top: 0; /* top-0 */
+  right: 0; /* right-0 */
+  width: 0; /* default width for collapsed state */
+  transition: width 0.3s ease-in-out; /* Smooth transition for width */
+}
+
+.appRightSidebarExpanded {
+  width: 320px; /* w-80 (assuming 1 unit = 4px, 80 units = 320px) */
+}
+
+.appRightSidebarContentWrapper {
+  flex: 1; /* flex-1 */
+  display: flex; /* flex */
+  justify-content: space-between; /* justify-between */
+}
+
+.appRightSidebarAttachments {
+  background-color: #B9DBE4; /* inline style */
+  height: 100%; /* height:'100%' */
+  flex: 1; /* flex-1 */
+  padding: 20px; /* p-5 */
+  display: block; /* default to block if visible */
+  transition: display 0.3s ease-in-out; /* Note: display is not animatable */
+}
+
+.appRightSidebarAttachmentsHidden {
+  display: none; /* hidden */
+}
+
+.appRightSidebarAttachmentsVisible {
+  display: block; /* block */
+}
+
+.appRightSidebarTitle {
+  font-size: 1.25rem; /* text-xl */
+}
+
+.appRightSidebarStack {
+  margin-top: auto; /* mt-auto */
+  height: 100%; /* h-[100%] */
+  display: flex; /* flex */
+  align-items: center; /* alignItems={'center'} */
+  justify-content: center; /* justifyContent={'center'} */
+  flex-direction: column; /* direction={'column'} */
+}
+
+.appRightSidebarToggleButtonContainer {
+  padding-top: 20px; /* pt-5 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* space-y-5 */
+}
+
+.appRightSidebarToggleButton {
+  border-left: 4px solid #16a34a; /* border-l-4 border-green-600 */
+  padding-left: 4px; /* px-1 */
+  cursor: pointer;
+}
+
+.appRightSidebarToggleButtonIconWrapper {
+  background-color: white; /* bg-white */
+  padding: 4px; /* p-1 */
+  border-radius: 9999px; /* rounded-full */
+}
+
+/* Details Component Styles */
+.detailsContainer {
+  flex: 1; /* flex-1 */
+  display: flex; /* flex */
+  overflow: auto; /* overflow-auto */
+  height: 100%; /* h-[100%] */
+}
+
+.detailsFormSection {
+  flex: 1; /* flex-1 */
+  border-right: 1px solid #cbd5e1; /* border-r border-slate-200 */
+  height: 100%; /* h-[100%] */
+  overflow: auto; /* overflow-auto */
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For IE and Edge */
+}
+
+.detailsFormSection::-webkit-scrollbar {
+  display: none;
+}
+
+.detailsSidebarSection {
+  overflow: scroll; /* overflow-scroll */
+  /* Hide scrollbar for webkit browsers */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For IE and Edge */
+  max-height: 100%; /* max-h-[100%] */
+}
+
+.detailsSidebarSection::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* StockroomForm Styles */
+.stockroomForm {
+  padding: 24px; /* p-6 */
+  width: 100%; /* w-[100%] */
+  background-color: white; /* bg-white */
+}
+
+.stockroomFormTitle {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 16px; /* mb-4 */
+}
+
+.stockroomFormFields {
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  gap: 12px; /* space-y-3 */
+}
+
+.stockroomFormGrid {
+  display: grid; /* grid */
+  grid-template-columns: repeat(2, 1fr); /* grid-cols-2 */
+  gap: 16px; /* gap-4 */
+}
+
+.stockroomFormLabel {
+  margin-bottom: 4px; /* mb-1 */
+  display: block; /* labels usually inline by default, but you want them to take full width */
+}
+
+.descriptionField {
+  margin-top: 16px; /* mt-4 */
+}
+
+/* FormControlLabel specific adjustments */
+.formControlLabelAlignBottom {
+  vertical-align: bottom; /* align-bottom */
+}
+
+.valueField {
+  margin-top: 16px; /* mt-4 */
+}
+
+.formControlLabelMt2 {
+  margin-top: 8px; /* mt-2 */
+}

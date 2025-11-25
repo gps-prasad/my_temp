@@ -1,0 +1,129 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-color: var(--connect-color--border);
+  }
+  
+  .borderBottom {
+    border-bottom: 1px solid;
+    border-color: var(--connect-color--border);
+  }
+  
+  .inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .topRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .title {
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-left: auto;
+  }
+  
+  .moreButton {
+    padding: 2px;
+    border-radius: 4px;
+    border: 1px solid rgba(79, 82, 189, 0.5);
+    color: #4f52bd;
+  }
+  
+  .infoRow {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 0.5rem;
+  }
+  
+  .infoText {
+    font-size: 0.75rem;
+  }
+  
+  .infoSpan {
+    display: block;
+    font-size: 1rem;
+  }
+  
+  .toggleBtn {
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 8px;
+    border: none;
+    padding: 0;
+  }
+  
+  .arrowIcon {
+    background-color: var(--connect-color_surface--neutral-3);
+    font-size: 14px;
+    border-radius: 2px;
+  }
+  
+  .rotated {
+    transform: rotate(180deg);
+  }
+  
+  .stepperWrap {
+    display: flex;
+    align-items: center;
+    padding-top: 12px;
+  }
+  
+  .stepperInner {
+    flex: 1;
+  }
+
+
+  .headerCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-color: var(--connect-color--border);
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerTitle {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.headerDetails {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}

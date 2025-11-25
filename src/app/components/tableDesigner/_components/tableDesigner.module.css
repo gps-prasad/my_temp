@@ -1,0 +1,38 @@
+.tableDesignerGrid {
+    border: 0px;
+    padding: 0px 24px;
+}
+
+.selectedRow {
+    background: #dfdffa;
+}
+
+.tag {
+    background-color: #A8A8B0;
+    border-radius: 2px;
+    display: block;
+    line-height: 24px;
+    text-align: center;
+    width: 34px;
+    height: 24px;
+    font-size: 0.875rem;
+    padding: 0 8px;
+}
+
+.titleContainer {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #2c323f;
+    text-transform: capitalize;
+}
+
+.tableHeaderSearchIcon {
+    cursor: pointer;
+    display: block;
+}
+
+.tableHeaderSearchIcon.isFiltersOpen, .tableHeaderActions.isFiltersOpen {
+    margin-bottom: 24px;
+}

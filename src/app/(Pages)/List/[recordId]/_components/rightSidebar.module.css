@@ -1,0 +1,158 @@
+  /* container: sticky right-side panel */
+  .container {
+    position: sticky;
+    top: 0;
+    right: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+  }
+  
+  /* expand when active */
+  .expanded {
+    min-width: 20rem;
+    max-width: 40rem;
+  }
+  
+  /* hide all scrollbars */
+  .scrollbarHide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbarHide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* vertical resize handle */
+  .resizer {
+    cursor: col-resize;
+    width: 5px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+  }
+
+  .resizer:hover {
+    background-color: #cecfed;
+  }
+  
+  /* main content: split row, dynamic border color via CSS variable */
+  .contentArea {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    overflow-y: scroll;
+    border-left: 1px solid var(--connect-color--border);
+  }
+  
+  /* attachments panel */
+  .attachmentsContainer {
+    flex: 1;
+    width: 0;
+    padding: 1.25rem;
+    background-color: #edeef8;
+    height: 100%;
+    overflow-y: scroll;
+  }
+  
+  /* show/hide panels */
+  .show {
+    display: block;
+  }
+  .hide {
+    display: none;
+  }
+  
+  /* hidden file input */
+  .hiddenInput {
+    display: none;
+  }
+  
+  /* “no attachments” state */
+  .emptyState {
+    margin-top: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* make the Stack full width */
+  .fullWidthStack {
+    margin-top: 1rem;
+    width: 100%;
+    align-items: start;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* mail pane */
+  .mailContainer {
+    flex: 1;
+    overflow-y: scroll;
+  }
+  
+  /* heading style */
+  .heading {
+    font-size: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  /* bottom toggle bar */
+  .toggleSection {
+    background-color: #cecfed;
+    border-color: #cecfed;
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  /* each toggle button */
+  .toggleButton {
+    padding: 0 0.25rem;
+    box-sizing: border-box;
+    border-left: 3px solid;
+    cursor: pointer;
+  }
+  
+  /* active/inactive border */
+  .activeBorder {
+    border-left-color: #16a34a;
+  }
+  .inactiveBorder {
+    border-left-color: inherit;
+  }
+  
+  /* icon wrapper */
+  .toggleIconWrapper {
+    padding: 0.25rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* active/inactive icon backgrounds */
+  .activeIcon {
+    background-color: #fff;
+    color: #16a34a;
+  }
+  .inactiveIcon {
+    background-color: inherit;
+    color: inherit;
+  }
+  
+  /* MUI-icon stroke */
+  .icon {
+    stroke-width: 1px;
+  }

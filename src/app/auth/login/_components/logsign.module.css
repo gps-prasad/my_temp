@@ -1,0 +1,144 @@
+/* LoginPage.module.css */
+
+/* Base CSS and overall layout for the main stack */
+.log-main-stack {
+  justify-content: center;
+  height: calc((1 - var(--template-frame-height, 0)) * 100%);
+  margin-top: max(40px - var(--template-frame-height, 0px), 0px);
+  min-height: 100%;
+  position: relative; /* Needed for the ::before pseudo-element */
+}
+
+/* Theme-specific background styles (mimicking MUI's `theme.applyStyles`) */
+/* This is a simplified representation. For full theme integration, you'd typically use a theming solution or CSS variables set at a higher level. */
+.log-main-stack::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(ellipse at 50% 50%, hsl(210, 100%, 97%), hsl(0, 0%, 100%));
+  background-repeat: no-repeat;
+}
+
+/* Dark mode styles (example - in a real app, you'd toggle a class on a parent element, e.g., 'dark-mode') */
+body.dark-mode .log-main-stack::before {
+  background-image: radial-gradient(at 50% 50%, hsla(210, 100%, 16%, 0.5), hsl(220, 30%, 5%));
+}
+
+/* Styles for the outer Stack (original 'sx' prop) */
+.log-outer-stack {
+  justify-content: center;
+  gap: 3rem; /* xs: 6 (48px), sm: 12 (96px) - using rem for consistency */
+  padding: 0.5rem; /* p: 2 (16px) */
+  margin: auto;
+}
+
+/* Media queries for responsive gap (mimicking MUI's responsive 'gap') */
+@media (min-width: 600px) { /* Corresponds to 'sm' breakpoint */
+  .log-outer-stack {
+    gap: 6rem; /* sm: 12 (96px) */
+  }
+}
+
+
+/* Styles for the inner Stack (original inner 'sx' prop) */
+.log-inner-stack {
+  justify-content: center;
+  gap: 3rem; /* xs: 6 (48px), sm: 12 (96px) */
+  padding: 0.5rem; /* p: 2 (16px) */
+  margin: auto;
+}
+
+/* Media queries for responsive padding and gap on the inner stack */
+@media (min-width: 600px) { /* Corresponds to 'sm' breakpoint */
+  .log-inner-stack {
+    gap: 6rem; /* sm: 12 (96px) */
+    padding: 1rem; /* sm: 4 (32px) */
+  }
+}
+
+/* Image specific styles */
+.log-image {
+  /* No specific inline styles were applied to the Image component directly in the original code,
+     only width and height props, which are handled by the Image component itself.
+     If you had any other CSS properties you wanted to apply directly to the image element,
+     they would go here. */
+}
+
+
+/* logintsx */
+
+/* SignInCard.module.css */
+
+/* Card Styles */
+.sign-card {
+  box-shadow: hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px;
+}
+
+/* Responsive Card Width (sm breakpoint) */
+@media (min-width: 600px) { /* theme.breakpoints.up('sm') */
+  .sign-card {
+    width: 450px;
+  }
+}
+
+/* Dark Mode Card Shadow (mimicking theme.applyStyles) */
+/* You'll need a mechanism (e.g., a data-theme attribute on the body or root element)
+   to enable dark mode styles. For example: */
+body.dark-mode .sign-card {
+  box-shadow: hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px;
+}
+
+/* Box hidden on md and above */
+.sign-hidden-md {
+  display: flex;
+}
+
+@media (min-width: 900px) { /* theme.breakpoints.up('md') */
+  .sign-hidden-md {
+    display: none;
+  }
+}
+
+/* Typography - Sign In Title */
+.sign-title {
+  width: 100%;
+  font-size: clamp(2rem, 10vw, 2.15rem); /* Equivalent to 'clamp(2rem, 10vw, 2.15rem)' */
+}
+
+/* Form Container Styles */
+.sign-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px; /* theme.spacing(2) */
+}
+
+/* Form Control specific styling (if any were present) */
+.sign-form-control {
+  /* Add any specific styles for FormControl if needed */
+}
+
+/* Password Header Box Styles */
+.sign-password-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Forgot Password Link Styles */
+.sign-forgot-password-link {
+  align-self: baseline;
+}
+
+/* Sign Up Text Styles */
+.sign-signup-text {
+  text-align: center;
+}
+
+/* Sign Up Link Styles */
+.sign-signup-link {
+  align-self: center; /* This was on the Link, not the Typography or span */
+}
+
+/* signoncardtsx */
